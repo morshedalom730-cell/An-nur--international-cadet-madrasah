@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>An-Nur Parents Portal</title>
+    <title>Parents App - AN-NUR MADRASAH</title>
     
     <link id="dynamic-favicon" rel="icon" type="image/png" href="https://i.ibb.co.com/jP4YpCjX/annur-logo.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,80 +13,50 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
     
-    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        body { font-family: 'Anek Bangla', 'Inter', sans-serif; background-color: #022c22; margin: 0; padding: 0; }
-        .app-container { max-width: 414px; margin: 0 auto; background-color: #f8faf9; min-height: 100vh; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden; }
-        .font-arabic { font-family: 'Amiri', serif; }
+        body { font-family: 'Inter', 'Anek Bangla', sans-serif; background-color: #e2e8f0; }
+        .app-container { max-width: 414px; margin: 0 auto; background-color: #f8faf9; min-height: 100vh; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         
-        /* Islamic Arch Background */
-        .islamic-header {
-            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
-            position: relative;
-            border-bottom-[6px] solid #d97706;
-            overflow: hidden;
-        }
-        .islamic-header::before {
-            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 50px;
-            background-image: radial-gradient(circle at 50% 100%, transparent 20px, #f8faf9 21px);
-            background-size: 40px 40px; background-repeat: repeat-x;
-        }
+        /* Loading Overlay */
+        #loading-overlay { position: absolute; inset: 0; background: rgba(255,255,255,0.9); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     </style>
 </head>
 <body class="selection:bg-amber-500 selection:text-white">
 
     <div class="app-container">
         
-        <!-- LOADER (Fixed CSS Bug) -->
-        <div id="loading-overlay" class="hidden absolute inset-0 bg-white/95 z-[100] flex-col items-center justify-center">
-            <i class="fa-solid fa-star-and-crescent fa-spin text-4xl text-amber-500 mb-3"></i>
-            <p class="text-sm font-bold text-emerald-950">অনুগ্রহ করে অপেক্ষা করুন...</p>
+        <!-- LOADER -->
+        <div id="loading-overlay" class="hidden">
+            <i class="fa-solid fa-spinner fa-spin text-4xl text-emerald-800 mb-2"></i>
+            <p class="text-sm font-bold text-emerald-950">Loading...</p>
         </div>
 
         <!-- ========================================== -->
         <!-- 1. LOGIN SCREEN -->
         <!-- ========================================== -->
-        <div id="screen-login" class="flex-grow flex flex-col bg-white">
-            <div class="islamic-header pt-12 pb-16 px-6 text-center shadow-lg relative">
-                <div class="absolute top-4 left-0 right-0 opacity-20 pointer-events-none flex justify-between px-4">
-                    <i class="fa-solid fa-mosque text-4xl text-amber-200"></i>
-                    <i class="fa-solid fa-mosque text-4xl text-amber-200"></i>
-                </div>
-                <p class="font-arabic text-amber-400 text-lg mb-2 tracking-widest">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
-                <img id="app-logo" src="https://i.ibb.co.com/jP4YpCjX/annur-logo.jpg" class="w-20 h-20 mx-auto mb-3 object-contain rounded-full border-2 border-amber-400 shadow-md bg-white relative z-10" alt="Logo">
-                <h1 class="text-4xl font-extrabold text-white mb-1 tracking-wide" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">আন্-নূর</h1>
-                <p class="text-[10px] text-emerald-200 font-bold uppercase tracking-[0.2em] relative z-10">Intl. Cadet Madrasah</p>
-            </div>
-
-            <div class="flex-grow px-6 pt-4 pb-8 flex flex-col justify-center -mt-6 relative z-10">
-                <div class="bg-white p-6 rounded-3xl shadow-xl border border-emerald-100">
-                    <h2 class="text-lg font-bold text-emerald-950 text-center mb-5 border-b pb-2"><i class="fa-solid fa-user-lock text-amber-500 mr-2"></i>প্যারেন্টস লগইন</h2>
-                    
-                    <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1 ml-1">Username</label>
-                            <div class="relative">
-                                <i class="fa-solid fa-id-card absolute left-4 top-4 text-emerald-700"></i>
-                                <input type="text" id="login-id" required placeholder="Student ID (e.g. A25000)" class="w-full pl-10 p-3.5 border border-gray-300 rounded-xl font-bold uppercase outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-gray-50 text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1 ml-1">Password</label>
-                            <div class="relative">
-                                <i class="fa-solid fa-key absolute left-4 top-4 text-emerald-700"></i>
-                                <input type="password" id="login-pass" required placeholder="Enter Password" class="w-full pl-10 p-3.5 border border-gray-300 rounded-xl font-bold outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-gray-50 text-sm">
-                            </div>
-                        </div>
-                        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 rounded-xl shadow-md transition mt-2">লগইন করুন</button>
-                    </form>
-                    
-                    <div class="mt-5 pt-4 border-t border-gray-100 text-center">
-                        <p class="text-xs text-gray-500 mb-2">নতুন ইউজার অথবা পাসওয়ার্ড ভুলে গেছেন?</p>
-                        <button onclick="switchScreen('screen-recover')" class="text-sm font-bold text-amber-600 hover:text-amber-700 bg-amber-50 px-4 py-2 rounded-lg border border-amber-200 w-full transition"><i class="fa-solid fa-unlock-keyhole mr-1"></i> Set New Password</button>
+        <div id="screen-login" class="flex-grow flex flex-col items-center justify-center p-6 bg-emerald-950">
+            <div class="w-full bg-white p-6 rounded-3xl shadow-2xl border-t-4 border-amber-500 text-center">
+                <img id="app-logo" src="https://i.ibb.co.com/jP4YpCjX/annur-logo.jpg" class="w-20 h-20 mx-auto mb-3 object-contain rounded-full border-2 border-amber-400 shadow">
+                <h2 class="text-xl font-black text-emerald-950 font-montserrat">PARENTS PORTAL</h2>
+                <p class="text-[10px] text-gray-500 mb-6 font-bold uppercase tracking-widest">An-Nur Cadet Madrasah</p>
+                
+                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <input type="text" id="login-id" required placeholder="Student ID (e.g. A25000)" class="w-full p-3.5 border border-gray-300 rounded-xl font-bold text-center uppercase outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-gray-50">
                     </div>
+                    <div>
+                        <input type="password" id="login-pass" required placeholder="Password" class="w-full p-3.5 border border-gray-300 rounded-xl font-bold text-center outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-gray-50">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 rounded-xl shadow-lg transition">Secure Login</button>
+                </form>
+                
+                <div class="mt-5 pt-4 border-t border-gray-100">
+                    <button onclick="switchScreen('screen-recover')" class="text-xs font-bold text-amber-600 hover:text-amber-700">Forgot / Setup Password?</button>
                 </div>
             </div>
         </div>
@@ -94,33 +64,23 @@
         <!-- ========================================== -->
         <!-- 2. RECOVER / SETUP PASSWORD SCREEN -->
         <!-- ========================================== -->
-        <div id="screen-recover" class="hidden flex-grow flex-col bg-white">
-            <div class="islamic-header pt-8 pb-12 px-6 text-center shadow-lg relative">
-                <button onclick="switchScreen('screen-login')" class="absolute top-6 left-4 text-white hover:text-amber-300 text-xl z-20"><i class="fa-solid fa-arrow-left"></i></button>
-                <h1 class="text-2xl font-extrabold text-white mt-2 relative z-10">পাসওয়ার্ড সেটআপ</h1>
-            </div>
-
-            <div class="flex-grow px-6 pt-6 pb-8 flex flex-col -mt-6 relative z-10">
-                <div class="w-full bg-white p-6 rounded-3xl shadow-xl border border-emerald-100 text-center">
-                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-xl mx-auto mb-3"><i class="fa-solid fa-shield-halved"></i></div>
-                    <p class="text-xs text-gray-500 mb-5 font-bold">মাদ্রাসায় দেওয়া মোবাইল নাম্বার দিয়ে ভেরিফাই করুন</p>
+        <div id="screen-recover" class="hidden flex-grow flex flex-col items-center justify-center p-6 bg-emerald-950">
+            <div class="w-full bg-white p-6 rounded-3xl shadow-2xl border-t-4 border-amber-500 text-center relative">
+                <button onclick="switchScreen('screen-login')" class="absolute top-4 left-4 text-gray-400 hover:text-gray-700"><i class="fa-solid fa-arrow-left"></i></button>
+                
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-xl mx-auto mb-3"><i class="fa-solid fa-unlock-keyhole"></i></div>
+                <h2 class="text-lg font-black text-emerald-950 mb-1">Setup Password</h2>
+                <p class="text-xs text-gray-500 mb-5 font-semibold">Verify with registered mobile number</p>
+                
+                <form id="recover-form" onsubmit="handlePasswordSetup(event)" class="space-y-4">
+                    <input type="text" id="rec-id" required placeholder="Student ID" class="w-full p-3 border border-gray-300 rounded-xl font-bold text-center uppercase outline-none bg-gray-50">
+                    <input type="tel" id="rec-phone" required placeholder="Registered Mobile No." class="w-full p-3 border border-gray-300 rounded-xl font-bold text-center outline-none bg-gray-50">
                     
-                    <form id="recover-form" onsubmit="handlePasswordSetup(event)" class="space-y-4 text-left">
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1 ml-1">Student ID</label>
-                            <input type="text" id="rec-id" required placeholder="e.g. A25000" class="w-full p-3.5 border border-gray-300 rounded-xl font-bold uppercase outline-none bg-gray-50 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1 ml-1">Registered Mobile No.</label>
-                            <input type="tel" id="rec-phone" required placeholder="01XXXXXXXXX" class="w-full p-3.5 border border-gray-300 rounded-xl font-bold outline-none bg-gray-50 text-sm">
-                        </div>
-                        <div class="border-t border-gray-200 pt-4 mt-2">
-                            <label class="block text-xs font-bold text-emerald-800 mb-1 ml-1">Set New Password</label>
-                            <input type="password" id="rec-new-pass" required placeholder="আপনার ইচ্ছামতো পাসওয়ার্ড দিন" class="w-full p-3.5 border-2 border-emerald-300 rounded-xl font-bold outline-none focus:border-emerald-600 bg-emerald-50 text-sm">
-                        </div>
-                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-3.5 rounded-xl shadow-md transition mt-2">পাসওয়ার্ড সেভ করুন</button>
-                    </form>
-                </div>
+                    <div class="border-t pt-4">
+                        <input type="password" id="rec-new-pass" required placeholder="Enter New Password" class="w-full p-3 border border-emerald-300 rounded-xl font-bold text-center outline-none focus:border-emerald-600 bg-emerald-50">
+                    </div>
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-3.5 rounded-xl shadow-lg transition">Set Password</button>
+                </form>
             </div>
         </div>
 
@@ -128,90 +88,110 @@
         <!-- 3. MAIN APP DASHBOARD -->
         <!-- ========================================== -->
         <div id="screen-main" class="hidden flex-grow flex-col">
-            <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white px-5 pt-8 pb-4 rounded-b-3xl shadow-lg relative z-10 border-b-4 border-amber-500">
+            <!-- App Header -->
+            <div class="bg-emerald-900 text-white px-5 pt-8 pb-4 rounded-b-3xl shadow-lg relative z-10">
                 <div class="flex justify-between items-center mb-4">
                     <div>
-                        <p class="text-[10px] text-emerald-300 font-bold tracking-wide uppercase"><i class="fa-solid fa-star-and-crescent mr-1 text-[8px]"></i> Welcome Guardian</p>
-                        <h2 id="dash-student-name" class="text-lg font-black tracking-tight leading-tight mt-1">Student Name</h2>
+                        <p class="text-[10px] text-emerald-300 font-bold tracking-wide uppercase">Welcome Guardian of</p>
+                        <h2 id="dash-student-name" class="text-lg font-black font-montserrat tracking-tight leading-tight">Student Name</h2>
                     </div>
-                    <img id="dash-student-photo" src="" class="w-12 h-12 rounded-full border-2 border-amber-400 object-cover bg-white shadow-sm">
+                    <img id="dash-student-photo" src="" class="w-12 h-12 rounded-full border-2 border-amber-400 object-cover bg-white">
                 </div>
-                <div class="flex gap-2 text-[11px] font-bold">
-                    <span class="bg-emerald-950 px-3 py-1 rounded-full shadow-inner border border-emerald-700"><i class="fa-solid fa-id-badge mr-1 text-amber-400"></i> <span id="dash-student-id"></span></span>
-                    <span class="bg-emerald-950 px-3 py-1 rounded-full shadow-inner border border-emerald-700"><i class="fa-solid fa-graduation-cap mr-1 text-amber-400"></i> <span id="dash-student-class"></span></span>
+                <div class="flex gap-3 text-xs font-bold">
+                    <span class="bg-emerald-800 px-3 py-1 rounded-full shadow-inner border border-emerald-700">ID: <span id="dash-student-id"></span></span>
+                    <span class="bg-emerald-800 px-3 py-1 rounded-full shadow-inner border border-emerald-700">Class: <span id="dash-student-class"></span></span>
                 </div>
             </div>
 
+            <!-- Content Area (Scrollable) -->
             <div class="flex-grow overflow-y-auto hide-scrollbar p-5 pb-24 space-y-6">
-                <!-- Tabs Content (Same as before) -->
+                
+                <!-- TAB: HOME / DASHBOARD -->
                 <div id="tab-home" class="space-y-6">
+                    <!-- Quick Stats -->
                     <div class="grid grid-cols-2 gap-4">
-                        <div onclick="switchAppTab('fees')" class="bg-white p-4 rounded-2xl shadow-sm border border-red-100 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition">
-                            <div class="w-10 h-10 bg-red-50 text-red-600 rounded-full flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-                            <span class="text-[10px] text-gray-500 font-bold uppercase">মোট বকেয়া ফি</span>
-                            <span id="home-due-amount" class="text-xl font-black text-red-600 mt-0.5">৳ 0</span>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center">
+                            <div class="w-10 h-10 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                            <span class="text-[10px] text-gray-500 font-bold uppercase">Total Due Fees</span>
+                            <span id="home-due-amount" class="text-xl font-black text-red-600">৳ 0</span>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-blue-100 flex flex-col items-center justify-center text-center">
-                            <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-clipboard-user"></i></div>
-                            <span class="text-[10px] text-gray-500 font-bold uppercase">উপস্থিতি</span>
-                            <span class="text-[11px] font-bold text-blue-800 mt-1 bg-blue-100 px-2 py-0.5 rounded">শীঘ্রই আসছে</span>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center">
+                            <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-clipboard-user"></i></div>
+                            <span class="text-[10px] text-gray-500 font-bold uppercase">Attendance</span>
+                            <span class="text-[11px] font-bold text-blue-800 mt-1">Live Sync Pending</span>
                         </div>
                     </div>
-                    <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4">
-                        <h3 class="font-bold text-emerald-950 mb-3 flex items-center border-b pb-2"><i class="fa-solid fa-bullhorn text-amber-500 mr-2"></i> মাদ্রাসার নোটিশ বোর্ড</h3>
+
+                    <!-- Recent Notices -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                        <h3 class="font-bold text-emerald-950 mb-3 flex items-center"><i class="fa-solid fa-bell text-amber-500 mr-2"></i> Latest Notices</h3>
                         <ul id="app-notice-list" class="space-y-3 divide-y divide-gray-100 text-xs">
-                            <p class="text-gray-400 text-center py-2 font-bold">নতুন কোনো নোটিশ নেই।</p>
+                            <p class="text-gray-400 text-center py-2">No new notices.</p>
                         </ul>
                     </div>
                 </div>
 
+                <!-- TAB: RESULTS -->
                 <div id="tab-results" class="hidden space-y-4">
-                    <h3 class="font-black text-lg text-emerald-950 border-l-4 border-amber-500 pl-2">পরীক্ষার ফলাফল</h3>
-                    <div id="app-results-container" class="space-y-4"></div>
+                    <h3 class="font-black text-lg text-emerald-950">Academic Results</h3>
+                    <div id="app-results-container" class="space-y-4">
+                        <p class="text-gray-500 text-sm text-center py-4">No results published yet.</p>
+                    </div>
                 </div>
 
+                <!-- TAB: FEES -->
                 <div id="tab-fees" class="hidden space-y-4">
-                    <div class="flex justify-between items-center border-l-4 border-amber-500 pl-2">
-                        <h3 class="font-black text-lg text-emerald-950">বেতন ও ফি হিসাব</h3>
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-black text-lg text-emerald-950">Payment History</h3>
                         <span id="fee-total-due-badge" class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold border border-red-200">Total Due: ৳ 0</span>
                     </div>
-                    <div id="app-fees-container" class="space-y-3"></div>
+                    <div id="app-fees-container" class="space-y-3">
+                        <p class="text-gray-500 text-sm text-center py-4">No fee records found.</p>
+                    </div>
                 </div>
 
+                <!-- TAB: PROFILE -->
                 <div id="tab-profile" class="hidden space-y-4">
-                    <h3 class="font-black text-lg text-emerald-950 border-l-4 border-amber-500 pl-2">শিক্ষার্থীর প্রোফাইল</h3>
-                    <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 space-y-3 text-sm font-semibold text-gray-700">
-                        <div class="flex justify-between border-b border-dashed pb-2"><span>পিতার নাম</span><span id="prof-father" class="text-emerald-950 font-bold text-right uppercase"></span></div>
-                        <div class="flex justify-between border-b border-dashed pb-2"><span>মোবাইল নাম্বার</span><span id="prof-phone" class="text-emerald-950 font-bold text-right"></span></div>
-                        <div class="flex justify-between border-b border-dashed pb-2"><span>লিঙ্গ</span><span id="prof-gender" class="text-emerald-950 font-bold text-right"></span></div>
-                        <div class="flex justify-between border-b border-dashed pb-2"><span>আবাসিক ধরন</span><span id="prof-acc" class="text-emerald-950 font-bold text-right"></span></div>
-                        <div class="flex justify-between border-b border-dashed pb-2"><span>হিসাব শুরুর মাস</span><span id="prof-act" class="text-emerald-950 font-bold text-right text-amber-600"></span></div>
-                        <div class="flex justify-between pb-1"><span>বর্তমান স্ট্যাটাস</span><span id="prof-status" class="text-emerald-950 font-bold text-right"></span></div>
+                    <h3 class="font-black text-lg text-emerald-950">Student Profile</h3>
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 space-y-3 text-sm font-semibold text-gray-700">
+                        <div class="flex justify-between border-b pb-2"><span>Father's Name</span><span id="prof-father" class="text-emerald-950 font-bold text-right"></span></div>
+                        <div class="flex justify-between border-b pb-2"><span>Mobile Number</span><span id="prof-phone" class="text-emerald-950 font-bold text-right"></span></div>
+                        <div class="flex justify-between border-b pb-2"><span>Accommodation</span><span id="prof-acc" class="text-emerald-950 font-bold text-right"></span></div>
+                        <div class="flex justify-between border-b pb-2"><span>Activation Month</span><span id="prof-act" class="text-emerald-950 font-bold text-right"></span></div>
+                        <div class="flex justify-between pb-1"><span>Current Status</span><span id="prof-status" class="text-emerald-950 font-bold text-right"></span></div>
                     </div>
-                    <button onclick="logout()" class="w-full bg-red-50 text-red-600 border border-red-200 font-bold py-3.5 rounded-xl mt-4 hover:bg-red-100 transition shadow-sm"><i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> লগ আউট করুন</button>
+                    <button onclick="logout()" class="w-full bg-red-50 text-red-600 border border-red-200 font-bold py-3 rounded-xl mt-4 hover:bg-red-100 transition"><i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> Log Out</button>
                 </div>
+
             </div>
 
-            <!-- Bottom Navigation -->
-            <div class="bg-white border-t border-gray-200 fixed bottom-0 w-full max-w-[414px] flex justify-around items-center pb-safe pt-2 pb-2 px-2 z-50 shadow-[0_-4px_15px_-1px_rgba(0,0,0,0.1)]">
+            <!-- Bottom Navigation Bar -->
+            <div class="bg-white border-t border-gray-200 fixed bottom-0 w-full max-w-[414px] flex justify-around items-center pb-safe pt-2 pb-2 px-2 z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
                 <button onclick="switchAppTab('home')" id="nav-home" class="flex flex-col items-center p-2 text-emerald-700 w-16 transition">
-                    <i class="fa-solid fa-mosque text-xl mb-1"></i><span class="text-[10px] font-bold">হোম</span>
+                    <i class="fa-solid fa-house text-xl mb-1"></i>
+                    <span class="text-[10px] font-bold">Home</span>
                 </button>
                 <button onclick="switchAppTab('results')" id="nav-results" class="flex flex-col items-center p-2 text-gray-400 hover:text-emerald-600 w-16 transition">
-                    <i class="fa-solid fa-square-poll-vertical text-xl mb-1"></i><span class="text-[10px] font-bold">রেজাল্ট</span>
+                    <i class="fa-solid fa-square-poll-vertical text-xl mb-1"></i>
+                    <span class="text-[10px] font-bold">Results</span>
                 </button>
                 <button onclick="switchAppTab('fees')" id="nav-fees" class="flex flex-col items-center p-2 text-gray-400 hover:text-emerald-600 w-16 transition relative">
-                    <i class="fa-solid fa-money-check-dollar text-xl mb-1"></i><span class="text-[10px] font-bold">ফি/বেতন</span>
-                    <span id="nav-due-dot" class="hidden absolute top-1 right-3 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white shadow-sm"></span>
+                    <i class="fa-solid fa-money-check-dollar text-xl mb-1"></i>
+                    <span class="text-[10px] font-bold">Fees</span>
+                    <span id="nav-due-dot" class="hidden absolute top-1 right-3 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
                 </button>
                 <button onclick="switchAppTab('profile')" id="nav-profile" class="flex flex-col items-center p-2 text-gray-400 hover:text-emerald-600 w-16 transition">
-                    <i class="fa-solid fa-user-graduate text-xl mb-1"></i><span class="text-[10px] font-bold">প্রোফাইল</span>
+                    <i class="fa-solid fa-user text-xl mb-1"></i>
+                    <span class="text-[10px] font-bold">Profile</span>
                 </button>
             </div>
         </div>
+
     </div>
 
+    <!-- JavaScript Application Logic -->
     <script>
+        // FIREBASE INITIALIZATION
         const firebaseConfig = {
             apiKey: "AIzaSyDG57Z-2T1KqzTzF-DuP7Mfk84D2SRPMZ4",
             authDomain: "annur-international-madrasah.firebaseapp.com",
@@ -228,16 +208,10 @@
         let allResults = [];
         let allFees = {};
         let systemNotices = [];
-        let subjectConfig = [];
+        let subjectConfig = []; // Loaded from DB
 
-        function showLoading() { 
-            const l = document.getElementById('loading-overlay');
-            l.classList.remove('hidden'); l.classList.add('flex');
-        }
-        function hideLoading() { 
-            const l = document.getElementById('loading-overlay');
-            l.classList.add('hidden'); l.classList.remove('flex');
-        }
+        function showLoading() { document.getElementById('loading-overlay').classList.remove('hidden'); }
+        function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
 
         function switchScreen(screenId) {
             ['screen-login', 'screen-recover', 'screen-main'].forEach(s => {
@@ -249,6 +223,9 @@
             if(screenId !== 'screen-main') sc.classList.add('flex');
         }
 
+        // ==========================================
+        // AUTHENTICATION LOGIC
+        // ==========================================
         function handleLogin(e) {
             e.preventDefault();
             const id = document.getElementById('login-id').value.trim().toUpperCase();
@@ -260,19 +237,20 @@
                 if (snap.exists()) {
                     const studentData = snap.val();
                     if (!studentData.password) {
-                        alert('আপনার পাসওয়ার্ড সেট করা নেই! দয়া করে "Set New Password" এ ক্লিক করে পাসওয়ার্ড বানিয়ে নিন।');
+                        alert('Password not set! Please use "Forgot / Setup Password" first.');
                     } else if (studentData.password === pass) {
+                        // Success
                         loggedInStudent = studentData;
                         localStorage.setItem('annur_parent_session', JSON.stringify(studentData));
                         initAppDashboard();
                     } else {
-                        alert('পাসওয়ার্ড ভুল হয়েছে!');
+                        alert('Incorrect Password!');
                     }
                 } else {
-                    alert('এই স্টুডেন্ট আইডি ডাটাবেজে পাওয়া যায়নি!');
+                    alert('Student ID not found in database!');
                 }
             }).catch(err => {
-                hideLoading(); alert('Network error. ইন্টারনেট কানেকশন চেক করুন।');
+                hideLoading(); alert('Network error. Try again.');
             });
         }
 
@@ -286,21 +264,23 @@
             db.ref('students/' + id).once('value').then(snap => {
                 if (snap.exists()) {
                     const studentData = snap.val();
+                    // Check if phone matches (ignoring spaces or country code formatting issues lightly)
                     const dbPhone = studentData.phone ? studentData.phone.trim().slice(-11) : '';
                     const inputPhone = phone.slice(-11);
                     
-                    if (dbPhone === inputPhone || dbPhone === 'N/A' || studentData.phone === '') {
+                    if (dbPhone === inputPhone || dbPhone === 'N/A') {
+                        // Update password
                         db.ref('students/' + id + '/password').set(newPass).then(() => {
                             hideLoading();
-                            alert('পাসওয়ার্ড সফলভাবে সেট হয়েছে! এখন এই পাসওয়ার্ড দিয়ে লগইন করুন।');
+                            alert('Password set successfully! You can now log in.');
                             document.getElementById('recover-form').reset();
                             switchScreen('screen-login');
                         });
                     } else {
-                        hideLoading(); alert('মাদ্রাসায় দেওয়া মোবাইল নাম্বারের সাথে মিলছে না!');
+                        hideLoading(); alert('Mobile number does not match school records!');
                     }
                 } else {
-                    hideLoading(); alert('স্টুডেন্ট আইডি ভুল!');
+                    hideLoading(); alert('Student ID not found!');
                 }
             }).catch(err => { hideLoading(); alert('Network error.'); });
         }
@@ -312,6 +292,9 @@
             document.getElementById('login-pass').value = '';
         }
 
+        // ==========================================
+        // APP DASHBOARD INIT & DATA FETCHING
+        // ==========================================
         function initAppDashboard() {
             switchScreen('screen-main');
             document.getElementById('dash-student-name').innerText = loggedInStudent.name;
@@ -319,18 +302,19 @@
             document.getElementById('dash-student-class').innerText = loggedInStudent.class;
             document.getElementById('dash-student-photo').src = loggedInStudent.photo || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
 
+            // Set Profile Details
             document.getElementById('prof-father').innerText = loggedInStudent.father || 'N/A';
             document.getElementById('prof-phone').innerText = loggedInStudent.phone || 'N/A';
-            document.getElementById('prof-gender').innerText = loggedInStudent.gender || 'N/A';
             document.getElementById('prof-acc').innerText = loggedInStudent.accommodation || 'N/A';
             document.getElementById('prof-act').innerText = loggedInStudent.activationMonth || 'N/A';
-            document.getElementById('prof-status').innerHTML = loggedInStudent.status === 'Active' ? '<span class="bg-green-100 text-green-700 px-2 py-1 rounded">Active</span>' : '<span class="bg-red-100 text-red-700 px-2 py-1 rounded">Inactive</span>';
+            document.getElementById('prof-status').innerText = loggedInStudent.status || 'Active';
 
             fetchAppData();
             switchAppTab('home');
         }
 
         function fetchAppData() {
+            // Fetch Notices
             db.ref('notices').limitToLast(5).once('value', snap => {
                 const list = document.getElementById('app-notice-list');
                 if(snap.exists()) {
@@ -345,6 +329,7 @@
                 }
             });
 
+            // Fetch Global Subject Config for accurate Result calculation
             db.ref('settings/classSubjects').once('value', snap => {
                 if(snap.exists()) {
                     const allConfigs = snap.val();
@@ -352,6 +337,7 @@
                 }
             });
 
+            // Fetch Results specifically for this student
             db.ref('results').orderByChild('id').equalTo(loggedInStudent.id).once('value', snap => {
                 if(snap.exists()) {
                     allResults = Object.values(snap.val()).sort((a,b) => b.session.localeCompare(a.session));
@@ -359,6 +345,7 @@
                 }
             });
 
+            // Fetch Fees (We pull all fees and filter locally since Firebase structuring makes complex queries hard without indexing)
             db.ref('fees').once('value', snap => {
                 if(snap.exists()) {
                     allFees = snap.val();
@@ -380,6 +367,9 @@
             activeBtn.classList.add('text-emerald-700');
         }
 
+        // ==========================================
+        // RENDER LOGIC
+        // ==========================================
         function getGradePoint(percentage) {
             if (percentage >= 80) return { point: 5.00, isFail: false };
             if (percentage >= 70) return { point: 4.00, isFail: false };
@@ -389,7 +379,6 @@
             if (percentage >= 33) return { point: 1.00, isFail: false };
             return { point: 0.00, isFail: true };
         }
-        
         function getLetterGrade(gpa) {
             if (gpa >= 5.00) return 'A+'; if (gpa >= 4.00) return 'A';
             if (gpa >= 3.50) return 'A-'; if (gpa >= 3.00) return 'B';
@@ -402,6 +391,7 @@
             
             container.innerHTML = allResults.map(r => {
                 let total = 0, mainSum = 0, mainCount = 0, bonus = 0, hasFail = false;
+                
                 let marksHTML = '';
                 r.marks.forEach((mark, idx) => {
                     if(!subjectConfig[idx]) return;
@@ -416,7 +406,7 @@
                     if (sub.type === 'Optional') { bonus += Math.max(0, point - 2); } 
                     else { mainSum += point; mainCount++; if (isFail) hasFail = true; }
 
-                    marksHTML += `<div class="flex justify-between py-1.5 border-b border-dashed border-gray-200 last:border-0"><span class="text-gray-600">${sub.name}</span><span class="font-bold text-emerald-950 text-sm">${mark} <span class="text-[9px] bg-gray-100 text-gray-500 px-1 rounded ml-1 font-bold">${lg}</span></span></div>`;
+                    marksHTML += `<div class="flex justify-between py-1 border-b border-gray-50 last:border-0"><span class="text-gray-600">${sub.name}</span><span class="font-bold text-emerald-950">${mark} <span class="text-[9px] bg-gray-100 text-gray-500 px-1 rounded ml-1">${lg}</span></span></div>`;
                 });
 
                 let gpa = hasFail || mainCount === 0 ? 0 : (mainSum/mainCount) + bonus;
@@ -424,15 +414,15 @@
                 const finalGrade = hasFail ? 'F' : getLetterGrade(gpa);
 
                 return `
-                    <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
                         <div class="flex justify-between items-center mb-3 pb-2 border-b border-emerald-100">
-                            <span class="font-black text-emerald-900">${r.exam} <span class="text-xs font-semibold text-gray-500">(${r.session || '2026'})</span></span>
+                            <span class="font-black text-emerald-900">${r.exam} <span class="text-xs font-semibold text-gray-500">(${r.session})</span></span>
                             <span class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-[10px] font-bold">GPA: ${gpa.toFixed(2)}</span>
                         </div>
                         <div class="text-xs space-y-1 mb-3">${marksHTML}</div>
-                        <div class="bg-emerald-50 rounded-lg p-3 flex justify-between items-center text-xs font-bold text-emerald-950 border border-emerald-100">
-                            <span>Total Marks: <span class="text-sm text-emerald-800">${total}</span></span>
-                            <span>Grade: <span class="text-emerald-700 text-sm bg-white px-2 py-0.5 rounded shadow-sm">${finalGrade}</span></span>
+                        <div class="bg-emerald-50 rounded-lg p-2 flex justify-between items-center text-xs font-bold text-emerald-950">
+                            <span>Total Marks: ${total}</span>
+                            <span>Grade: <span class="text-emerald-700 text-sm">${finalGrade}</span></span>
                         </div>
                     </div>
                 `;
@@ -444,6 +434,7 @@
             let totalDueAccumulated = 0;
             let myFees = [];
 
+            // Extract student's fees from global fee node
             Object.keys(allFees).forEach(monthKey => {
                 if(monthKey.includes(loggedInStudent.class.replace(/\s+/g, '_').toUpperCase())) {
                     if(allFees[monthKey][loggedInStudent.id]) {
@@ -453,47 +444,50 @@
             });
 
             if(myFees.length === 0) return;
+
+            // Sort chronologically if possible, simplistic approach for now
             myFees.reverse(); 
 
             container.innerHTML = myFees.map(f => {
                 const monthName = f.monthKey.split('_')[0];
-                const yearName = f.monthKey.split('_')[1] || '2026';
+                const yearName = f.monthKey.split('_')[1];
                 const base = parseFloat(f.data.base) || 0;
                 const ext = parseFloat(f.data.extraAmount) || 0;
-                const extName = f.data.extraName || 'Extra / Arrears';
+                const extName = f.data.extraName || 'Extra';
                 const total = base + ext;
                 const paid = parseFloat(f.data.paid) || 0;
                 const due = Math.max(0, total - paid);
                 
                 totalDueAccumulated += due;
 
-                let statusBadge = `<span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded text-[10px] font-bold border border-gray-300">Unpaid</span>`;
+                let statusBadge = `<span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded text-[10px] font-bold">Unpaid</span>`;
                 if(total > 0) {
-                    if(paid >= total) statusBadge = `<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[10px] font-bold border border-green-300">Paid</span>`;
-                    else if(paid > 0) statusBadge = `<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-[10px] font-bold border border-amber-300">Partial</span>`;
+                    if(paid >= total) statusBadge = `<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[10px] font-bold">Paid</span>`;
+                    else if(paid > 0) statusBadge = `<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-[10px] font-bold">Partial Due</span>`;
                 }
 
-                let extraHTML = ext > 0 ? `<div class="flex justify-between py-1.5 border-b border-dashed border-gray-200"><span class="text-gray-500">${extName}</span><span class="font-bold text-gray-800 text-sm">৳ ${ext}</span></div>` : '';
+                let extraHTML = ext > 0 ? `<div class="flex justify-between py-1 border-b border-dashed border-gray-100"><span class="text-gray-500">${extName}</span><span class="font-bold text-gray-800">৳ ${ext}</span></div>` : '';
 
                 return `
-                    <div class="bg-white rounded-2xl shadow-sm border ${due>0 ? 'border-red-200' : 'border-emerald-100'} p-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
                         <div class="flex justify-between items-center mb-2 pb-2 border-b border-gray-100">
                             <span class="font-black text-emerald-950">${monthName} <span class="text-xs font-semibold text-gray-500">${yearName}</span></span>
                             ${statusBadge}
                         </div>
                         <div class="text-xs space-y-1 mb-3">
-                            <div class="flex justify-between py-1.5 border-b border-dashed border-gray-200"><span class="text-gray-500">Monthly Tuition Fee</span><span class="font-bold text-gray-800 text-sm">৳ ${base}</span></div>
+                            <div class="flex justify-between py-1 border-b border-dashed border-gray-100"><span class="text-gray-500">Tuition Fee</span><span class="font-bold text-gray-800">৳ ${base}</span></div>
                             ${extraHTML}
-                            <div class="flex justify-between py-1.5 border-b border-dashed border-gray-200"><span class="font-bold text-emerald-800">Amount Paid</span><span class="font-black text-emerald-700 text-sm">৳ ${paid}</span></div>
+                            <div class="flex justify-between py-1 border-b border-dashed border-gray-100"><span class="font-bold text-emerald-800">Amount Paid</span><span class="font-black text-emerald-700">৳ ${paid}</span></div>
                         </div>
-                        <div class="bg-${due>0?'red':'green'}-50 rounded-lg p-2.5 flex justify-between items-center text-xs font-bold text-${due>0?'red':'green'}-800 border border-${due>0?'red':'green'}-100">
+                        <div class="bg-${due>0?'red':'green'}-50 rounded-lg p-2 flex justify-between items-center text-xs font-bold text-${due>0?'red':'green'}-800">
                             <span>${due>0 ? 'Current Due' : 'Fully Paid'}</span>
-                            <span class="text-base font-black">৳ ${due}</span>
+                            <span class="text-sm">৳ ${due}</span>
                         </div>
                     </div>
                 `;
             }).join('');
 
+            // Update Due Badges
             document.getElementById('fee-total-due-badge').innerText = `Total Due: ৳ ${totalDueAccumulated}`;
             document.getElementById('home-due-amount').innerText = `৳ ${totalDueAccumulated}`;
             
@@ -502,6 +496,9 @@
             else redDot.classList.add('hidden');
         }
 
+        // ==========================================
+        // APP LIFECYCLE
+        // ==========================================
         window.onload = function() {
             const session = localStorage.getItem('annur_parent_session');
             if(session) {
