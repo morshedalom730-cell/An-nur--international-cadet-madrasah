@@ -390,7 +390,7 @@
                             <select id="search-student-exam" class="w-full p-2.5 border rounded-xl bg-emerald-50 font-semibold cursor-pointer">
                                 <option value="Monthly Examination">Monthly Examination</option>
                                 <option value="1st Term Examination">1st Term Examination</option>
-                                <option value="Mid Term Examination">Mid Term Examination</option>
+                                <option value="Half Yearly Examination">Half Yearly Examination</option>
                                 <option value="2nd Term Examination">2nd Term Examination</option>
                                 <option value="Annual Examination" selected>Annual Examination</option>
                             </select>
@@ -434,7 +434,7 @@
                         <select id="class-exam-dropdown" class="p-2.5 border rounded-xl w-full bg-emerald-50 font-bold text-emerald-950 cursor-pointer">
                             <option value="Monthly Examination">Monthly Examination</option>
                             <option value="1st Term Examination">1st Term Examination</option>
-                            <option value="Mid Term Examination">Mid Term Examination</option>
+                            <option value="Half Yearly Examination">Half Yearly Examination</option>
                             <option value="2nd Term Examination">2nd Term Examination</option>
                             <option value="Annual Examination" selected>Annual Examination</option>
                         </select>
@@ -1231,68 +1231,143 @@
         async function autoFitA4Marksheet(elementId) {
             const sheet = document.getElementById(elementId);
             if (!sheet) return 1;
+
             sheet.style.transform = 'none';
             sheet.style.height = 'auto'; 
+            
             await document.fonts.ready;
+
             const images = sheet.querySelectorAll('img');
             await Promise.all(Array.from(images).map(img => {
                 if (img.complete) return Promise.resolve();
                 return new Promise(resolve => { img.onload = img.onerror = resolve; });
             }));
+
             const actualHeight = sheet.scrollHeight;
             const targetHeight = 1123;
+            
             let scale = 1;
-            if (actualHeight > targetHeight) { scale = targetHeight / actualHeight; scale = scale * 0.98; } 
-            else { scale = 0.98; }
+
+            if (actualHeight > targetHeight) {
+                scale = targetHeight / actualHeight;
+                scale = scale * 0.98;
+            } else {
+                scale = 0.98;
+            }
+
             sheet.style.height = (actualHeight > targetHeight ? actualHeight : targetHeight) + 'px';
             sheet.style.transform = `scale(${scale})`;
+            
             return scale;
         }
 
         async function executeTranscriptPDFDownload(studentId, studentName) {
             const container = document.getElementById('pdf-export-container');
             if(!container) return;
+
             const btn = event.target;
             const originalText = btn.innerHTML;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> জেনারেট হচ্ছে...';
+
             window.scrollTo(0, 0);
+
             try {
                 await autoFitA4Marksheet('target-transcript-a4-node');
+                
                 await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
                 const opt = {
-                    margin: 0, filename: `Academic_Transcript_${studentId}_${studentName.replace(/\s+/g, '_')}.pdf`,
-                    image: { type: 'jpeg', quality: 1.0 },
-                    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 794, windowHeight: 1123, scrollY: 0, scrollX: 0 },
+                    margin:       0,
+                    filename:     `Academic_Transcript_${studentId}_${studentName.replace(/\s+/g, '_')}.pdf`,
+                    image:        { type: 'jpeg', quality: 1.0 },
+                    html2canvas:  { 
+                        scale: 2, 
+                        useCORS: true, 
+                        backgroundColor: '#ffffff',
+                        windowWidth: 794,
+                        windowHeight: 1123,
+                        scrollY: 0,
+                        scrollX: 0
+                    },
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
                 };
+
                 await html2pdf().set(opt).from(container).save();
             } catch (err) {
-                console.error('PDF generation error:', err); alert('PDF generation failed. Please try again.');
-            } finally { btn.innerHTML = originalText; }
+                console.error('PDF generation error:', err);
+                alert('PDF generation failed. Please try again.');
+            } finally {
+                btn.innerHTML = originalText;
+            }
         }
 
         async function executeIsolatedTranscriptPrint() {
             const container = document.getElementById('pdf-export-container');
             if(!container) return;
+
             await autoFitA4Marksheet('target-transcript-a4-node');
+
             const printFrame = document.getElementById('isolated-print-frame');
             const frameDoc = printFrame.contentWindow.document;
+
             const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('\n');
+
             frameDoc.open();
             frameDoc.write(`
-                <!DOCTYPE html><html><head><title>Academic Transcript</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Amiri:wght@700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"><\/script>${styles}<style>@page { size: A4 portrait; margin: 0mm; } html, body { width: 210mm; height: 297mm; margin: 0 !important; padding: 0 !important; background: #fff; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; } .print-safe-wrap { width: 794px; height: 1123px; transform: scale(0.96); transform-origin: top center; margin-top: 10mm; } .a4-print-wrapper { box-shadow: none !important; margin: 0 auto !important; } html, body, .print-safe-wrap, .print-safe-wrap * { visibility: visible !important; } * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }</style></head><body><div class="print-safe-wrap">${container.outerHTML}</div></body></html>
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Academic Transcript</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Amiri:wght@700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    ${styles}
+                    <style>
+                        @page { size: A4 portrait; margin: 0mm; }
+                        html, body {
+                            width: 210mm; height: 297mm;
+                            margin: 0 !important; padding: 0 !important;
+                            background: #fff; overflow: hidden;
+                            display: flex; justify-content: center; align-items: flex-start;
+                        }
+                        .print-safe-wrap {
+                            width: 794px; height: 1123px;
+                            transform: scale(0.96);
+                            transform-origin: top center;
+                            margin-top: 10mm;
+                        }
+                        .a4-print-wrapper { box-shadow: none !important; margin: 0 auto !important; }
+                        html, body, .print-safe-wrap, .print-safe-wrap * { visibility: visible !important; }
+                        * {
+                            -webkit-print-color-adjust: exact !important;
+                            print-color-adjust: exact !important;
+                            color-adjust: exact !important;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="print-safe-wrap">
+                        ${container.outerHTML}
+                    </div>
+                </body>
+                </html>
             `);
             frameDoc.close();
-            setTimeout(() => { printFrame.contentWindow.focus(); printFrame.contentWindow.print(); }, 1000);
+
+            setTimeout(() => {
+                printFrame.contentWindow.focus();
+                printFrame.contentWindow.print();
+            }, 1000);
         }
 
-        // ==========================================
-        // NEW PORTAL APP LOGIC (STUDENT & TEACHER)
-        // ==========================================
-        function openPortalLogin() {
-            document.getElementById('portal-login-modal').classList.remove('hidden');
-            togglePortalRole('student');
-        }
-
-        function closePortalLogin() {
-            document.getElementById('portal-login-modal').classList.add
+        window.onload = function() {
+            initFirebaseSync();
+            applyUniversalLogo();
+            
+            if(typeof renderFeatures === 'function') renderFeatures();
+            if(typeof renderSlider === 'function') renderSlider();
+            if(typeof renderGallery === 'function') renderGallery();
+            if(typeof renderNotices === 'function') renderNotices();
+        };
+    </script>
+</body>
+</html>
