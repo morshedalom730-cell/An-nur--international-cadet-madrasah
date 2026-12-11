@@ -387,6 +387,20 @@
                     </div>
                 </div>
 
+                <!-- Teacher ID Management -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border space-y-4">
+                    <h3 class="text-base font-bold border-b pb-2 text-emerald-950"><i class="fa-solid fa-chalkboard-user text-amber-500 mr-2"></i>Teacher Accounts (ID & Access)</h3>
+                    <form onsubmit="addTeacherAccount(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                        <input type="text" id="t-reg-id" placeholder="Teacher ID (e.g. T101) *" required class="p-2.5 border rounded-xl font-bold uppercase">
+                        <input type="text" id="t-reg-name" placeholder="Teacher Name *" required class="p-2.5 border rounded-xl font-bold">
+                        <input type="tel" id="t-reg-phone" placeholder="Mobile No (11 digit) *" required class="p-2.5 border rounded-xl font-bold">
+                        <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl shadow">Add Teacher</button>
+                    </form>
+                    <ul id="admin-teacher-list" class="divide-y border-t mt-2 text-xs">
+                        <li class="py-2 text-gray-400">লোড হচ্ছে...</li>
+                    </ul>
+                </div>
+
                 <div class="bg-white p-6 rounded-2xl shadow-lg border space-y-4">
                     <h3 class="text-base font-bold border-b pb-2 text-emerald-950">Notice Board</h3>
                     <form onsubmit="handleAddNotice(event)" class="space-y-3">
@@ -603,6 +617,26 @@
             db.ref('notices').on('value', snap => {
                 notices = snap.exists() ? Object.values(snap.val()) : [];
                 renderAdminNotices();
+            });
+
+            db.ref('teachers').on('value', snap => {
+                const list = document.getElementById('admin-teacher-list');
+                if (!list) return;
+                if (!snap.exists()) {
+                    list.innerHTML = '<li class="py-2 text-gray-400">কোনো টিচার যোগ করা হয়নি।</li>';
+                    return;
+                }
+                list.innerHTML = Object.values(snap.val()).map(t => `
+                    <li class="py-2 flex justify-between items-center gap-2">
+                        <span><b>${t.id}</b> - ${t.name} (${t.phone || 'N/A'})
+                            <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${t.status === 'Deactivated' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}">${t.status || 'Active'}</span>
+                        </span>
+                        <div class="space-x-1 shrink-0">
+                            <button onclick="toggleTeacherStatus('${t.id}','${t.status || 'Active'}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-2 py-1 rounded font-bold text-[10px]">${t.status === 'Deactivated' ? 'Activate' : 'Block'}</button>
+                            <button onclick="deleteTeacherAccount('${t.id}')" class="text-red-600 hover:text-red-800 px-1.5 py-1" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </li>
+                `).join('');
             });
         }
 
@@ -1286,6 +1320,32 @@
             });
         }
         function deleteNotice(id) { if(confirm('Delete notice?')) db.ref('notices/' + id).remove(); }
+
+        // ==========================================
+        // TEACHER ACCOUNTS MANAGEMENT
+        // ==========================================
+        function addTeacherAccount(e) {
+            e.preventDefault();
+            const id = document.getElementById('t-reg-id').value.trim().toUpperCase();
+            const name = document.getElementById('t-reg-name').value.trim();
+            const phone = document.getElementById('t-reg-phone').value.trim();
+            if (!id || !name || !phone) return;
+            db.ref('teachers/' + id).update({ id, name, phone, status: 'Active' }).then(() => {
+                e.target.reset();
+                alert(`টিচার আইডি (${id}) তৈরি হয়েছে! এখন টিচার নিজেই "Forgot / Setup Password?" থেকে পাসওয়ার্ড সেট করতে পারবেন।`);
+            }).catch(() => alert('সেভ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।'));
+        }
+
+        function toggleTeacherStatus(id, cur) {
+            const next = cur === 'Active' ? 'Deactivated' : 'Active';
+            db.ref('teachers/' + id + '/status').set(next);
+        }
+
+        function deleteTeacherAccount(id) {
+            if (confirm(`টিচার (${id}) অ্যাকাউন্টটি মুছে ফেলবেন?`)) {
+                db.ref('teachers/' + id).remove();
+            }
+        }
 
         window.onload = function() {
             // Wait for login
