@@ -205,7 +205,7 @@
             <button onclick="showPage('notices')" class="hover:text-amber-300 whitespace-nowrap py-1 px-2.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-bullhorn text-amber-400"></i> নোটিশ</button>
             <button onclick="showPage('gallery')" class="hover:text-amber-300 whitespace-nowrap py-1 px-2.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-images text-amber-400"></i> গ্যালারি</button>
             <button onclick="showPage('contact')" class="hover:text-amber-300 whitespace-nowrap py-1 px-2.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-address-book text-amber-400"></i> যোগাযোগ</button>
-            <button onclick="openPortalLogin()" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold whitespace-nowrap py-1 px-4 rounded-lg flex items-center gap-1.5 shadow transition ml-2"><i class="fa-solid fa-user-graduate"></i> পোর্টাল লগিন</button>
+            <a href="parents.html" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold whitespace-nowrap py-1 px-4 rounded-lg flex items-center gap-1.5 shadow transition ml-2"><i class="fa-solid fa-user-graduate"></i> পোর্টাল লগিন</a>
         </div>
     </nav>
 
@@ -250,7 +250,7 @@
 
             <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-xl shadow-sm flex items-center text-sm md:text-base">
                 <span class="bg-amber-600 text-white px-3 py-1 text-xs font-bold rounded-lg mr-3 whitespace-nowrap shadow"><i class="fa-solid fa-bell mr-1"></i> Notice</span>
-                <marquee id="marquee-notice" class="text-amber-950 font-semibold cursor-pointer" onclick="showPage('notices')"></marquee>
+                <marquee id="marquee-notice" class="text-amber-950 font-semibold cursor-pointer" onclick="showPage('notices')">নতুন শিক্ষাবর্ষে ভর্তি চলছে...</marquee>
             </div>
 
             <div class="relative w-full h-56 md:h-80 rounded-2xl overflow-hidden shadow-2xl border-2 border-emerald-800 bg-gray-900">
@@ -516,163 +516,6 @@
             </div>
         </div>
 
-        <!-- APP PORTAL LOGIN MODAL -->
-        <div id="portal-login-modal" class="fixed inset-0 modal-overlay z-[100] flex items-center justify-center p-4 hidden no-print">
-            <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all border-2 border-emerald-800">
-                <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 p-6 text-center text-white relative">
-                    <button onclick="closePortalLogin()" class="absolute top-4 right-4 text-emerald-200 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
-                    <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center mb-3 shadow-lg border-2 border-amber-400 p-1">
-                        <img src="https://i.ibb.co.com/jP4YpCjX/annur-logo.jpg" class="w-full h-full object-contain universal-logo-target" alt="Logo">
-                    </div>
-                    <h2 class="text-xl font-bold font-brand tracking-wider">Madrasha Portal</h2>
-                    <p class="text-emerald-200 text-xs mt-1">Select your account type to login</p>
-                </div>
-                
-                <div class="p-6">
-                    <div class="flex bg-slate-100 rounded-xl p-1 mb-6 border border-slate-200">
-                        <button onclick="togglePortalRole('student')" id="btn-portal-student" class="flex-1 py-2 rounded-lg text-sm font-bold bg-white shadow text-emerald-800 transition">Student / Parent</button>
-                        <button onclick="togglePortalRole('teacher')" id="btn-portal-teacher" class="flex-1 py-2 rounded-lg text-sm font-bold text-slate-500 transition">Teacher / Staff</button>
-                    </div>
-
-                    <input type="text" id="portal-id" placeholder="Enter ID (e.g. LEVEL-1-101)" class="w-full p-3.5 border border-slate-300 rounded-xl mb-4 font-bold outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-slate-50 text-sm">
-                    <input type="password" id="portal-pass" placeholder="Password" class="w-full p-3.5 border border-slate-300 rounded-xl mb-6 font-bold outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-slate-50 text-sm">
-                    
-                    <button onclick="executePortalLogin()" class="w-full bg-amber-500 hover:bg-amber-600 text-emerald-950 font-black py-3.5 rounded-xl shadow-lg transition tracking-wider">SECURE LOGIN</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- PORTAL DASHBOARD (FULL SCREEN OVERLAY) -->
-        <div id="portal-dashboard" class="fixed inset-0 bg-slate-100 z-[110] hidden flex-col no-print">
-            <!-- App Header -->
-            <header class="bg-emerald-900 text-white shadow-md">
-                <div class="flex justify-between items-center p-3 md:p-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-white rounded-full p-0.5 border border-amber-400">
-                            <img id="portal-user-photo" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="w-full h-full object-cover rounded-full">
-                        </div>
-                        <div>
-                            <h2 class="font-bold text-sm md:text-base leading-tight" id="portal-user-name">User Name</h2>
-                            <p class="text-[10px] text-amber-300 font-bold tracking-wider uppercase" id="portal-user-role">Student Portal</p>
-                        </div>
-                    </div>
-                    <button onclick="logoutPortal()" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow transition"><i class="fa-solid fa-power-off"></i></button>
-                </div>
-                <!-- Dynamic Navigation -->
-                <div class="flex overflow-x-auto bg-emerald-950 px-2 py-1 text-[11px] md:text-xs font-bold hide-scrollbar" id="portal-nav-menu">
-                    <!-- Tabs injected via JS -->
-                </div>
-            </header>
-
-            <main class="flex-grow overflow-y-auto p-4 md:p-6 w-full max-w-4xl mx-auto space-y-5 pb-20">
-                
-                <!-- 1. দৈনিক পড়া (DAILY LESSONS) -->
-                <section id="portal-sec-lessons" class="hidden space-y-4">
-                    <div class="flex justify-between items-center">
-                        <h3 class="font-black text-lg text-emerald-950 border-l-4 border-amber-500 pl-2">দৈনিক পড়া (Daily Lessons)</h3>
-                    </div>
-
-                    <!-- Teacher Post Area (Hidden for Students) -->
-                    <div id="portal-teacher-post" class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-100 hidden">
-                        <h4 class="font-bold text-sm text-emerald-800 mb-3 border-b border-emerald-50 pb-2"><i class="fa-solid fa-pen-nib mr-1"></i> নতুন পড়া দিন</h4>
-                        <div class="grid grid-cols-2 gap-3 mb-3">
-                            <select id="lesson-class" class="p-2.5 border border-slate-200 rounded-xl font-bold bg-slate-50 outline-none text-xs text-emerald-950">
-                                <option value="LEVEL-1">LEVEL-1</option><option value="LEVEL-2">LEVEL-2</option><option value="LEVEL-3">LEVEL-3</option>
-                            </select>
-                            <select id="lesson-subject" class="p-2.5 border border-slate-200 rounded-xl font-bold bg-slate-50 outline-none text-xs text-emerald-950">
-                                <option value="Arabic">Arabic / Quran</option><option value="English">English</option><option value="Math">Math</option><option value="Bangla">Bangla</option>
-                            </select>
-                        </div>
-                        <textarea id="lesson-text" rows="3" placeholder="আজকের পড়ার বিস্তারিত লিখুন..." class="w-full p-3 border border-slate-200 rounded-xl mb-3 text-xs outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-slate-50"></textarea>
-                        <button onclick="postDailyLesson()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm shadow transition">পড়া পাবলিশ করুন</button>
-                    </div>
-
-                    <!-- Feed Area -->
-                    <div id="portal-lesson-feed" class="space-y-3">
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-l-4 border-l-amber-500">
-                            <div class="flex justify-between items-start mb-2">
-                                <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-200">Arabic - LEVEL-1</span>
-                                <span class="text-[10px] text-slate-400 font-bold">Today, 10:30 AM</span>
-                            </div>
-                            <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">আগামীকাল সূরা ফাতিহা মুখস্ত করে আসতে হবে এবং আরবি খাতায় ৫ বার লিখতে হবে।</p>
-                        </div>
-                        <p class="text-center text-xs text-gray-400 py-4 font-bold">More lessons will appear here...</p>
-                    </div>
-                </section>
-
-                <!-- 2. RESULTS & MARKS -->
-                <section id="portal-sec-results" class="hidden space-y-4">
-                    <h3 class="font-black text-lg text-emerald-950 border-l-4 border-amber-500 pl-2">Academic Results</h3>
-                    
-                    <!-- STUDENT VIEW: Check Result -->
-                    <div id="portal-student-result" class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 hidden text-center">
-                        <img src="https://cdn-icons-png.flaticon.com/512/5956/5956891.png" class="w-16 md:w-20 mx-auto mb-4 opacity-80">
-                        <p class="text-xs md:text-sm text-slate-500 mb-4 font-medium">আপনার পরীক্ষার ফলাফল দেখতে নিচে সিলেক্ট করে ক্লিক করুন।</p>
-                        <select id="portal-student-exam-select" class="w-full max-w-xs p-3 border border-slate-300 rounded-xl mx-auto block mb-4 font-bold outline-none text-xs md:text-sm text-emerald-950 bg-slate-50">
-                            <option value="Half Yearly Examination">Half Yearly Examination</option>
-                            <option value="Annual Examination" selected>Annual Examination</option>
-                        </select>
-                        <button onclick="viewPortalStudentResult()" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 px-8 rounded-xl text-xs md:text-sm shadow-md transition"><i class="fa-solid fa-file-pdf mr-2 text-amber-400"></i> View Marksheet</button>
-                    </div>
-
-                    <!-- TEACHER VIEW: Entry vs Edit -->
-                    <div id="portal-teacher-result" class="hidden space-y-4">
-                        <div class="bg-white p-3 rounded-2xl shadow-sm border border-emerald-100 flex gap-2 overflow-x-auto hide-scrollbar">
-                            <button onclick="setPortalMarksMode('entry')" id="pt-btn-entry" class="bg-emerald-800 text-white px-5 py-2 rounded-xl text-xs font-bold shadow whitespace-nowrap transition"><i class="fa-solid fa-plus-circle mr-1 text-amber-400"></i> New Entry (খালি খাতা)</button>
-                            <button onclick="setPortalMarksMode('edit')" id="pt-btn-edit" class="bg-slate-100 text-slate-600 hover:bg-slate-200 px-5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition"><i class="fa-solid fa-pen-to-square mr-1"></i> View & Edit</button>
-                        </div>
-
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-100">
-                            <div class="grid grid-cols-2 gap-3 mb-4">
-                                <select class="p-2.5 border border-slate-200 rounded-xl font-bold bg-slate-50 outline-none text-xs text-emerald-950"><option>LEVEL-1</option><option>LEVEL-2</option></select>
-                                <select class="p-2.5 border border-slate-200 rounded-xl font-bold bg-slate-50 outline-none text-xs text-emerald-950"><option>Annual Exam</option></select>
-                            </div>
-                            <div class="text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-300">
-                                <p class="text-xs font-bold text-slate-500 mb-3" id="portal-marks-placeholder-text">Please fetch students to enter marks...</p>
-                                <button class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold px-6 py-2.5 rounded-xl text-xs shadow transition">Load Students</button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3. ATTENDANCE (COMING SOON) -->
-                <section id="portal-sec-attendance" class="hidden">
-                    <h3 class="font-black text-lg text-emerald-950 border-l-4 border-amber-500 pl-2 mb-4">Biometric Attendance</h3>
-                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-emerald-100 text-center relative overflow-hidden">
-                        <div class="absolute top-4 right-[-30px] bg-red-500 text-white font-black text-[9px] py-1 px-10 transform rotate-45 shadow-md tracking-widest">COMING SOON</div>
-                        <img src="https://cdn-icons-png.flaticon.com/512/10473/10473461.png" class="w-20 mx-auto mb-4 opacity-50 grayscale">
-                        <h4 class="font-bold text-lg text-slate-800 mb-2">Smart Attendance System</h4>
-                        <p class="text-xs text-slate-500 leading-relaxed max-w-sm mx-auto">ZKTeco K40 ফিঙ্গারপ্রিন্ট মেশিনের সরাসরি লাইভ ডেটা খুব শীঘ্রই এখানে যুক্ত হচ্ছে।</p>
-                        <div class="mt-6 inline-flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-full border border-slate-200">
-                            <div class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></div>
-                            <span class="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Integration in Progress...</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4. CCTV (COMING SOON - Teacher/Admin Only) -->
-                <section id="portal-sec-cctv" class="hidden">
-                    <h3 class="font-black text-lg text-emerald-950 border-l-4 border-amber-500 pl-2 mb-4">Campus Surveillance</h3>
-                    <div class="bg-slate-900 p-8 rounded-2xl shadow-lg border-2 border-slate-700 text-center relative overflow-hidden">
-                        <div class="absolute top-4 right-[-30px] bg-red-500 text-white font-black text-[9px] py-1 px-10 transform rotate-45 shadow-md tracking-widest">COMING SOON</div>
-                        <i class="fa-solid fa-video text-4xl text-slate-500 mb-4 block"></i>
-                        <h4 class="font-bold text-lg text-white mb-2">Hikvision Live View</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed max-w-sm mx-auto">ক্যাম্পাসের আইপি ক্যামেরার সরাসরি সম্প্রচার সেটআপের কাজ চলছে।</p>
-                        
-                        <div class="mt-6 text-left bg-slate-800 p-4 rounded-xl border border-slate-600">
-                            <p class="text-[10px] font-bold text-amber-400 mb-2 uppercase tracking-wider"><i class="fa-solid fa-lock mr-1"></i> Developer Config (Hidden from Parents):</p>
-                            <code class="text-[10px] text-slate-300 block bg-slate-950 p-2 rounded border border-slate-700">RTSP_IP: [Awaiting ZKTeco IP Address]<br>Hik-Connect API: [Pending Auth Code]</code>
-                        </div>
-                    </div>
-                </section>
-            </main>
-
-            <!-- WHATSAPP FAB (Only for Students) -->
-            <a href="https://wa.me/8801820270788" target="_blank" id="portal-whatsapp-fab" class="hidden fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl transition transform hover:scale-110 z-50">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-        </div>
-
     </main>
 
     <!-- Footer -->
@@ -730,20 +573,24 @@
             { name: 'General Science & ICT', full: 50, type: 'Optional' }
         ];
 
-        let classSubjectConfig = {}; // Stores precise subject list per class
-
-        let sliderImages = [];
-        let currentSlideIdx = 0;
-        let galleryPhotos = [];
-        let featuresList = [];
-
+        let classSubjectConfig = {};
         let registeredStudents = JSON.parse(localStorage.getItem('annur_final_db_2026')) || [];
+        let legacyResults = [];
+        let v2Results = [];
         let excelStudents = JSON.parse(localStorage.getItem('annur_final_results_2026')) || [];
         let notices = [];
-        
-        // Portal State
-        let portalRole = 'student';
-        let loggedInPortalUser = null;
+
+        function mergeAllResults() {
+            const merged = new Map();
+            legacyResults.forEach(item => {
+                if (item && item.id) merged.set(`${item.id}_${item.class}_${item.session || '2026'}_${item.exam || ''}`, item);
+            });
+            v2Results.forEach(item => {
+                if (item && item.id) merged.set(`${item.id}_${item.class}_${item.session || '2026'}_${item.exam || ''}`, item);
+            });
+            excelStudents = Array.from(merged.values());
+            try { localStorage.setItem('annur_final_results_2026', JSON.stringify(excelStudents)); } catch(e) {}
+        }
 
         // REAL-TIME CLOUD LISTENERS
         function initFirebaseSync() {
@@ -763,36 +610,46 @@
             });
 
             db.ref('settings/classSubjects').on('value', snap => {
-                if (snap.exists()) {
-                    classSubjectConfig = snap.val();
-                }
+                if (snap.exists()) classSubjectConfig = snap.val();
             });
 
             db.ref('students').on('value', snap => {
                 if (snap.exists()) {
                     registeredStudents = Object.values(snap.val());
-                    localStorage.setItem('annur_final_db_2026', JSON.stringify(registeredStudents));
+                    try { localStorage.setItem('annur_final_db_2026', JSON.stringify(registeredStudents)); } catch(e) {}
                 }
                 renderPublicStudentSearch();
             });
 
+            // Legacy results listener
             db.ref('results').on('value', snap => {
+                legacyResults = [];
                 if (snap.exists()) {
                     const rawData = snap.val();
-                    const uniqueMap = new Map();
-                    if (Array.isArray(rawData)) {
-                        rawData.forEach(item => { if (item && item.id) uniqueMap.set(item.id + "_" + item.class, item); });
-                    } else if (typeof rawData === 'object') {
-                        Object.values(rawData).forEach(item => { if (item && item.id) uniqueMap.set(item.id + "_" + item.class, item); });
-                    }
-                    excelStudents = Array.from(uniqueMap.values());
-                    localStorage.setItem('annur_final_results_2026', JSON.stringify(excelStudents));
+                    const list = Array.isArray(rawData) ? rawData : Object.values(rawData);
+                    legacyResults = list.filter(item => item && item.id);
                 }
+                mergeAllResults();
+            });
+
+            // Partitioned results_v2 listener (priority over legacy)
+            db.ref('results_v2').on('value', snap => {
+                v2Results = [];
+                if (snap.exists()) {
+                    Object.values(snap.val()).forEach(examGroup => {
+                        if (examGroup && typeof examGroup === 'object') {
+                            Object.values(examGroup).forEach(item => {
+                                if (item && item.id) v2Results.push(item);
+                            });
+                        }
+                    });
+                }
+                mergeAllResults();
             });
 
             db.ref('notices').on('value', snap => {
-                notices = snap.exists() ? Object.values(snap.val()) : [];
-                if(typeof renderNotices === 'function') renderNotices();
+                notices = snap.exists() ? Object.values(snap.val()).reverse() : [];
+                renderNotices();
             });
         }
 
@@ -813,6 +670,47 @@
             const favicon = document.getElementById('dynamic-favicon');
             if (favicon) favicon.href = universalLogo;
         }
+
+        function renderNotices() {
+            const marquee = document.getElementById('marquee-notice');
+            const container = document.getElementById('notice-list-container');
+            if (marquee && notices.length > 0) {
+                marquee.innerText = notices.map(n => `★ ${n.title} (${n.date})`).join('   |   ');
+            }
+            if (!container) return;
+            if (notices.length === 0) {
+                container.innerHTML = `<p class="text-center text-gray-500 text-sm py-6">কোনো নোটিশ পাওয়া যায়নি।</p>`;
+                return;
+            }
+            container.innerHTML = notices.map((n, idx) => `
+                <div onclick="openNoticeDetailsModal(${idx})" class="cursor-pointer bg-white p-5 rounded-2xl shadow-sm border border-emerald-100 hover:border-amber-400 transition">
+                    <span class="bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full font-bold text-[10px]">${n.date || ''}</span>
+                    <h3 class="font-bold text-emerald-950 text-base mt-2">${n.title}</h3>
+                    <p class="text-xs text-gray-600 mt-1 line-clamp-2">${n.details || ''}</p>
+                </div>
+            `).join('');
+        }
+
+        function openNoticeDetailsModal(idx) {
+            const n = notices[idx];
+            if (!n) return;
+            document.getElementById('modal-notice-title').innerText = n.title;
+            document.getElementById('modal-notice-date').innerText = n.date || '';
+            document.getElementById('modal-notice-body').innerText = n.details || n.title;
+            document.getElementById('notice-details-modal').classList.remove('hidden');
+        }
+        function closeNoticeDetailsModal() {
+            document.getElementById('notice-details-modal').classList.add('hidden');
+        }
+
+        function handleOnlineAdmission(e) {
+            e.preventDefault();
+            alert('আপনার ভর্তি আবেদন গ্রহণ করা হয়েছে। অফিস থেকে শীঘ্রই যোগাযোগ করা হবে।');
+            e.target.reset();
+        }
+
+        function prevSlide() {}
+        function nextSlide() {}
 
         function isResultAccessible() {
             if (resultPublishStatus === 'UNPUBLISHED') return false;
@@ -951,24 +849,23 @@
                 return;
             }
 
-            const filtered = excelStudents.filter(s => s.class === selectedClass && (s.session === selectedSession || !s.session) && (s.exam === selectedExam || !s.exam));
+            const filtered = excelStudents.filter(s =>
+                s.class === selectedClass &&
+                (s.session === selectedSession || !s.session) &&
+                s.exam === selectedExam &&
+                (s.marks || []).some(m => String(m).trim() !== '' && String(m).trim() !== '-')
+            );
 
             if(filtered.length === 0) {
-                output.innerHTML = `<p class="text-red-600 text-center font-bold text-xs py-4 bg-red-50 rounded-xl border border-red-200">No results recorded for ${selectedClass} (${selectedSession}).</p>`;
+                output.innerHTML = `<p class="text-red-600 text-center font-bold text-xs py-4 bg-red-50 rounded-xl border border-red-200">No results recorded for ${selectedClass} - ${selectedExam} (${selectedSession}).</p>`;
+                printArea.classList.add('hidden');
                 return;
             }
 
-            let currentSubjectConfig = [];
-            if (classSubjectConfig[selectedClass]) {
-                currentSubjectConfig = [...classSubjectConfig[selectedClass]];
-            } else {
-                currentSubjectConfig = [...subjectConfig];
-            }
+            let currentSubjectConfig = classSubjectConfig[selectedClass] ? [...classSubjectConfig[selectedClass]] : [...subjectConfig];
 
             let maxMarks = currentSubjectConfig.length;
-            filtered.forEach(s => {
-                if(s.marks && s.marks.length > maxMarks) maxMarks = s.marks.length;
-            });
+            filtered.forEach(s => { if(s.marks && s.marks.length > maxMarks) maxMarks = s.marks.length; });
             while(currentSubjectConfig.length < maxMarks) {
                 currentSubjectConfig.push({ name: `Subject ${currentSubjectConfig.length + 1}`, full: 100, type: 'Main' });
             }
@@ -1035,22 +932,22 @@
                 return;
             }
 
-            let student = excelStudents.find(s => s.id.toUpperCase() === inputId && s.class === inputClass && (s.session === inputSession || !s.session) && (s.exam === inputExam || !s.exam));
-            const regS = registeredStudents.find(r => r.id === inputId);
+            const student = excelStudents.find(s =>
+                s.id.toUpperCase() === inputId &&
+                s.class === inputClass &&
+                (s.session === inputSession || !s.session) &&
+                s.exam === inputExam &&
+                (s.marks || []).some(m => String(m).trim() !== '' && String(m).trim() !== '-')
+            );
+            const regS = registeredStudents.find(r => r.id.toUpperCase() === inputId);
 
-            if (!student && regS) student = { id: regS.id, name: regS.name, class: regS.class, session: inputSession, exam: inputExam, marks: [] };
             if (!student) {
                 printArea.classList.remove('hidden');
-                printArea.innerHTML = `<div class="bg-white p-6 rounded-2xl text-red-600 text-center font-bold text-sm shadow-xl border border-red-200 max-w-xl mx-auto my-4"><i class="fa-solid fa-circle-exclamation text-2xl text-red-500 mb-2 block"></i>Transcript Not Found! Please verify Student ID, Level, and Session.</div>`;
+                printArea.innerHTML = `<div class="bg-white p-6 rounded-2xl text-red-600 text-center font-bold text-sm shadow-xl border border-red-200 max-w-xl mx-auto my-4"><i class="fa-solid fa-circle-exclamation text-2xl text-red-500 mb-2 block"></i>Transcript Not Found! এই সেশন ও পরীক্ষার কোনো রেজাল্ট এখনো পাবলিশ হয়নি।</div>`;
                 return;
             }
 
-            let currentSubjectConfig = [];
-            if (classSubjectConfig[inputClass]) {
-                currentSubjectConfig = [...classSubjectConfig[inputClass]];
-            } else {
-                currentSubjectConfig = [...subjectConfig];
-            }
+            let currentSubjectConfig = classSubjectConfig[inputClass] ? [...classSubjectConfig[inputClass]] : [...subjectConfig];
 
             if (student.marks && student.marks.length > currentSubjectConfig.length) {
                 while(currentSubjectConfig.length < student.marks.length) {
@@ -1079,27 +976,22 @@
             const isDenseSheet = subjectCount >= 11;
 
             let subjectRowsHTML = '';
-            
-            if (subjectCount === 0) {
-                subjectRowsHTML = `<tr><td colspan="5" class="py-6 text-center font-bold text-gray-500">No subject marks recorded.</td></tr>`;
-            } else {
-                validSubjects.forEach(item => {
-                    const mVal = item.mark;
-                    const subObj = item.subObj;
-                    const gradeInfo = getSubjectGradeInfo(mVal, subObj.full);
-                    const typeLabel = subObj.type === 'Optional' ? ' <span class="text-[10px] bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded font-bold ml-1 font-montserrat">Optional</span>' : '';
-                    
-                    subjectRowsHTML += `
-                        <tr class="border-b border-gray-300 bg-transparent">
-                            <td class="${rowPadClass} border-r border-gray-300 text-gray-900">${subObj.name}${typeLabel}</td>
-                            <td class="${rowPadClass} text-center text-gray-700 w-24 border-r border-gray-300">${subObj.full}</td>
-                            <td class="${rowPadClass} text-center text-emerald-950 w-28 border-r border-gray-300">${mVal}</td>
-                            <td class="${rowPadClass} text-center text-emerald-900 w-20 border-r border-gray-300 font-montserrat">${gradeInfo.lg}</td>
-                            <td class="${rowPadClass} text-center text-emerald-900 w-20 font-montserrat">${gradeInfo.gp}</td>
-                        </tr>
-                    `;
-                });
-            }
+            validSubjects.forEach(item => {
+                const mVal = item.mark;
+                const subObj = item.subObj;
+                const gradeInfo = getSubjectGradeInfo(mVal, subObj.full);
+                const typeLabel = subObj.type === 'Optional' ? ' <span class="text-[10px] bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded font-bold ml-1 font-montserrat">Optional</span>' : '';
+                
+                subjectRowsHTML += `
+                    <tr class="border-b border-gray-300 bg-transparent">
+                        <td class="${rowPadClass} border-r border-gray-300 text-gray-900">${subObj.name}${typeLabel}</td>
+                        <td class="${rowPadClass} text-center text-gray-700 w-24 border-r border-gray-300">${subObj.full}</td>
+                        <td class="${rowPadClass} text-center text-emerald-950 w-28 border-r border-gray-300">${mVal}</td>
+                        <td class="${rowPadClass} text-center text-emerald-900 w-20 border-r border-gray-300 font-montserrat">${gradeInfo.lg}</td>
+                        <td class="${rowPadClass} text-center text-emerald-900 w-20 font-montserrat">${gradeInfo.gp}</td>
+                    </tr>
+                `;
+            });
 
             const stats = calculateStudentResultStats(student.marks || [], currentSubjectConfig);
             const currentDateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -1221,7 +1113,7 @@
             printArea.innerHTML = resultHTML + `
                 <div class="mt-4 no-print max-w-xl mx-auto flex flex-wrap gap-3 justify-center">
                     <button onclick="executeIsolatedTranscriptPrint()" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 px-6 rounded-xl text-xs shadow-md transition flex items-center gap-1.5"><i class="fa-solid fa-print"></i> সরাসরি প্রিন্ট (Print A4 Transcript)</button>
-                    <button onclick="executeTranscriptPDFDownload('${student.id}', '${student.name}')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 px-6 rounded-xl text-xs shadow-md transition flex items-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> ডাউনলোড PDF (Download PDF)</button>
+                    <button onclick="executeTranscriptPDFDownload('${student.id}', '${student.name}', this)" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 px-6 rounded-xl text-xs shadow-md transition flex items-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> ডাউনলোড PDF (Download PDF)</button>
                     <button onclick="document.getElementById('printable-area').classList.add('hidden')" class="bg-gray-600 text-white px-5 py-2.5 rounded-xl font-bold text-xs">বন্ধ করুন</button>
                 </div>
             `;
@@ -1245,35 +1137,24 @@
 
             const actualHeight = sheet.scrollHeight;
             const targetHeight = 1123;
-            
-            let scale = 1;
-
-            if (actualHeight > targetHeight) {
-                scale = targetHeight / actualHeight;
-                scale = scale * 0.98;
-            } else {
-                scale = 0.98;
-            }
+            let scale = actualHeight > targetHeight ? (targetHeight / actualHeight) * 0.98 : 0.98;
 
             sheet.style.height = (actualHeight > targetHeight ? actualHeight : targetHeight) + 'px';
             sheet.style.transform = `scale(${scale})`;
-            
             return scale;
         }
 
-        async function executeTranscriptPDFDownload(studentId, studentName) {
+        async function executeTranscriptPDFDownload(studentId, studentName, btn) {
             const container = document.getElementById('pdf-export-container');
             if(!container) return;
 
-            const btn = event.target;
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> জেনারেট হচ্ছে...';
+            const originalText = btn ? btn.innerHTML : '';
+            if(btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> জেনারেট হচ্ছে...';
 
             window.scrollTo(0, 0);
 
             try {
                 await autoFitA4Marksheet('target-transcript-a4-node');
-                
                 await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
                 const opt = {
@@ -1297,7 +1178,7 @@
                 console.error('PDF generation error:', err);
                 alert('PDF generation failed. Please try again.');
             } finally {
-                btn.innerHTML = originalText;
+                if(btn) btn.innerHTML = originalText;
             }
         }
 
@@ -1309,7 +1190,6 @@
 
             const printFrame = document.getElementById('isolated-print-frame');
             const frameDoc = printFrame.contentWindow.document;
-
             const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('\n');
 
             frameDoc.open();
@@ -1336,8 +1216,8 @@
                             margin-top: 10mm;
                         }
                         .a4-print-wrapper { box-shadow: none !important; margin: 0 auto !important; }
-                        html, body, .print-safe-wrap, .print-safe-wrap * { visibility: visible !important; }
-                        * {
+                        html, body, .print-safe-wrap, .print-safe-wrap * {
+                            visibility: visible !important;
                             -webkit-print-color-adjust: exact !important;
                             print-color-adjust: exact !important;
                             color-adjust: exact !important;
@@ -1362,11 +1242,7 @@
         window.onload = function() {
             initFirebaseSync();
             applyUniversalLogo();
-            
-            if(typeof renderFeatures === 'function') renderFeatures();
-            if(typeof renderSlider === 'function') renderSlider();
-            if(typeof renderGallery === 'function') renderGallery();
-            if(typeof renderNotices === 'function') renderNotices();
+            renderNotices();
         };
     </script>
 </body>
