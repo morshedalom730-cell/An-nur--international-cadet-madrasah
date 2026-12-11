@@ -79,8 +79,14 @@
                 <h2 class="text-lg font-black text-emerald-950 mb-1">Setup Password</h2>
                 <p class="text-xs text-gray-500 mb-5 font-semibold">Verify with registered mobile number</p>
                 
+                <!-- Role Toggle (Synced) -->
+                <div class="flex bg-gray-100 rounded-xl p-1 mb-4 border">
+                    <button type="button" onclick="setLoginRole('student')" id="rec-role-student" class="flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-800 text-white transition">Student</button>
+                    <button type="button" onclick="setLoginRole('teacher')" id="rec-role-teacher" class="flex-1 py-2 rounded-lg text-xs font-bold text-gray-600 transition">Teacher</button>
+                </div>
+
                 <form id="recover-form" onsubmit="handlePasswordSetup(event)" class="space-y-4">
-                    <input type="text" id="rec-id" required placeholder="Student ID" class="w-full p-3 border border-gray-300 rounded-xl font-bold text-center uppercase outline-none bg-gray-50">
+                    <input type="text" id="rec-id" required placeholder="Student ID (e.g. A25000)" class="w-full p-3 border border-gray-300 rounded-xl font-bold text-center uppercase outline-none bg-gray-50">
                     <input type="tel" id="rec-phone" required placeholder="Registered Mobile No." class="w-full p-3 border border-gray-300 rounded-xl font-bold text-center outline-none bg-gray-50">
                     
                     <div class="border-t pt-4">
@@ -209,7 +215,7 @@
             <div class="bg-emerald-950 text-white p-4 flex justify-between items-center">
                 <div>
                     <h2 class="font-bold text-base text-amber-400 font-montserrat">TEACHER PANEL</h2>
-                    <p class="text-[10px] text-emerald-200">An-Nur Cadet Madrasah</p>
+                    <p id="teacher-dash-info" class="text-[10px] text-emerald-200">An-Nur Cadet Madrasah</p>
                 </div>
                 <button onclick="logout()" class="bg-red-600 hover:bg-red-700 px-3 py-1.5 rounded-lg text-xs font-bold transition">Logout</button>
             </div>
@@ -284,6 +290,7 @@
         const db = firebase.database();
 
         let loggedInStudent = null;
+        let loggedInTeacher = null;
         let legacyStudentResults = [];
         let v2StudentResults = [];
         let allResults = [];
@@ -309,9 +316,13 @@
 
         function setLoginRole(role) {
             loginRole = role;
-            document.getElementById('role-student').className = role === 'student' ? "flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-800 text-white transition" : "flex-1 py-2 rounded-lg text-xs font-bold text-gray-600 transition";
-            document.getElementById('role-teacher').className = role === 'teacher' ? "flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-800 text-white transition" : "flex-1 py-2 rounded-lg text-xs font-bold text-gray-600 transition";
-            document.getElementById('login-id').placeholder = role === 'teacher' ? "Teacher ID (যেমন: T101)" : "Student ID (e.g. A25000)";
+            const activeCls = "flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-800 text-white transition";
+            const inactiveCls = "flex-1 py-2 rounded-lg text-xs font-bold text-gray-600 transition";
+            ['role-student', 'rec-role-student'].forEach(id => { const el = document.getElementById(id); if (el) el.className = role === 'student' ? activeCls : inactiveCls; });
+            ['role-teacher', 'rec-role-teacher'].forEach(id => { const el = document.getElementById(id); if (el) el.className = role === 'teacher' ? activeCls : inactiveCls; });
+            const ph = role === 'teacher' ? "Teacher ID (যেমন: T101)" : "Student ID (e.g. A25000)";
+            document.getElementById('login-id').placeholder = ph;
+            document.getElementById('rec-id').placeholder = ph;
         }
 
         // ==========================================
@@ -321,34 +332,39 @@
             e.preventDefault();
             const id = document.getElementById('login-id').value.trim().toUpperCase();
             const pass = document.getElementById('login-pass').value.trim();
+            const node = loginRole === 'teacher' ? 'teachers/' : 'students/';
 
-            if (loginRole === 'teacher') {
-                if (pass === (localStorage.getItem('annur_admin_pass') || '1234')) {
+            showLoading();
+            db.ref(node + id).once('value').then(snap => {
+                hideLoading();
+                if (!snap.exists()) {
+                    alert(loginRole === 'teacher' ? 'Teacher ID পাওয়া যায়নি!' : 'Student ID not found in database!');
+                    return;
+                }
+                const data = snap.val();
+                if (data.status === 'Deactivated') {
+                    alert('আপনার অ্যাকাউন্টটি বন্ধ (Deactivated) করা হয়েছে!');
+                    return;
+                }
+                if (!data.password) {
+                    alert('পাসওয়ার্ড সেট করা নেই! নিচের "Forgot / Setup Password?" থেকে নিজের পাসওয়ার্ড সেট করুন।');
+                    return;
+                }
+                if (data.password !== pass) {
+                    alert('ভুল পাসওয়ার্ড!');
+                    return;
+                }
+
+                if (loginRole === 'teacher') {
+                    loggedInTeacher = data;
+                    localStorage.setItem('annur_teacher_session', JSON.stringify(data));
                     initTeacherDashboard();
                 } else {
-                    alert('টিচার পাসওয়ার্ড ভুল!');
+                    loggedInStudent = data;
+                    localStorage.setItem('annur_parent_session', JSON.stringify(data));
+                    initAppDashboard();
                 }
-                return;
-            }
-            
-            showLoading();
-            db.ref('students/' + id).once('value').then(snap => {
-                hideLoading();
-                if (snap.exists()) {
-                    const studentData = snap.val();
-                    if (!studentData.password) {
-                        alert('Password not set! Please use "Forgot / Setup Password" first.');
-                    } else if (studentData.password === pass) {
-                        loggedInStudent = studentData;
-                        localStorage.setItem('annur_parent_session', JSON.stringify(studentData));
-                        initAppDashboard();
-                    } else {
-                        alert('Incorrect Password!');
-                    }
-                } else {
-                    alert('Student ID not found in database!');
-                }
-            }).catch(err => {
+            }).catch(() => {
                 hideLoading(); alert('Network error. Try again.');
             });
         }
@@ -358,33 +374,42 @@
             const id = document.getElementById('rec-id').value.trim().toUpperCase();
             const phone = document.getElementById('rec-phone').value.trim();
             const newPass = document.getElementById('rec-new-pass').value.trim();
+            const node = loginRole === 'teacher' ? 'teachers/' : 'students/';
 
             showLoading();
-            db.ref('students/' + id).once('value').then(snap => {
-                if (snap.exists()) {
-                    const studentData = snap.val();
-                    const dbPhone = studentData.phone ? studentData.phone.trim().slice(-11) : '';
-                    const inputPhone = phone.slice(-11);
-                    
-                    if (dbPhone === inputPhone || dbPhone === 'N/A') {
-                        db.ref('students/' + id + '/password').set(newPass).then(() => {
-                            hideLoading();
-                            alert('Password set successfully! You can now log in.');
-                            document.getElementById('recover-form').reset();
-                            switchScreen('screen-login');
-                        });
-                    } else {
-                        hideLoading(); alert('Mobile number does not match school records!');
-                    }
-                } else {
-                    hideLoading(); alert('Student ID not found!');
+            db.ref(node + id).once('value').then(snap => {
+                if (!snap.exists()) {
+                    hideLoading();
+                    alert(loginRole === 'teacher' ? 'Teacher ID পাওয়া যায়নি!' : 'Student ID not found!');
+                    return;
                 }
-            }).catch(err => { hideLoading(); alert('Network error.'); });
+                const data = snap.val();
+                if (data.status === 'Deactivated') {
+                    hideLoading();
+                    alert('আপনার অ্যাকাউন্টটি বন্ধ (Deactivated) করা হয়েছে!');
+                    return;
+                }
+                const dbPhone = data.phone ? data.phone.trim().slice(-11) : '';
+                const inputPhone = phone.slice(-11);
+
+                if (dbPhone === inputPhone || dbPhone === 'N/A') {
+                    db.ref(node + id + '/password').set(newPass).then(() => {
+                        hideLoading();
+                        alert('পাসওয়ার্ড সেট হয়েছে! এখন লগিন করুন।');
+                        document.getElementById('recover-form').reset();
+                        switchScreen('screen-login');
+                    });
+                } else {
+                    hideLoading(); alert('মোবাইল নম্বর মাদ্রাসার রেকর্ডের সাথে মেলেনি!');
+                }
+            }).catch(() => { hideLoading(); alert('Network error.'); });
         }
 
         function logout() {
             localStorage.removeItem('annur_parent_session');
+            localStorage.removeItem('annur_teacher_session');
             loggedInStudent = null;
+            loggedInTeacher = null;
             legacyStudentResults = [];
             v2StudentResults = [];
             allResults = [];
@@ -523,6 +548,9 @@
         // ==========================================
         function initTeacherDashboard() {
             switchScreen('screen-teacher');
+            if (loggedInTeacher) {
+                document.getElementById('teacher-dash-info').innerText = `${loggedInTeacher.name} (${loggedInTeacher.id})`;
+            }
             switchTeacherTab('diary');
             loadAllAttendance();
             db.ref('settings/classSubjects').once('value', snap => {
@@ -752,9 +780,20 @@
         // APP LIFECYCLE
         // ==========================================
         window.onload = function() {
-            const session = localStorage.getItem('annur_parent_session');
-            if(session) {
-                loggedInStudent = JSON.parse(session);
+            const teacherSession = localStorage.getItem('annur_teacher_session');
+            const studentSession = localStorage.getItem('annur_parent_session');
+            if (teacherSession) {
+                loggedInTeacher = JSON.parse(teacherSession);
+                initTeacherDashboard();
+                // Background check: Block/Delete হলে সাথে সাথে লগআউট
+                db.ref('teachers/' + loggedInTeacher.id).once('value', snap => {
+                    if (!snap.exists() || snap.val().status === 'Deactivated') {
+                        alert('আপনার টিচার অ্যাকাউন্টটি নিষ্ক্রিয় করা হয়েছে।');
+                        logout();
+                    }
+                });
+            } else if (studentSession) {
+                loggedInStudent = JSON.parse(studentSession);
                 initAppDashboard();
             } else {
                 switchScreen('screen-login');
