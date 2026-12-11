@@ -167,60 +167,61 @@
                 </div>
             </div>
 
-           <!-- SECTION 2: MARKS ENTRY (ENTRY vs EDIT PORTAL) -->
-<div id="section-marks" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-gray-200 space-y-5">
-    <div class="flex flex-wrap justify-between items-center border-b pb-3 gap-2">
-        <h3 class="text-lg font-bold text-emerald-950"><i class="fa-solid fa-file-excel text-green-600 mr-2"></i>Results & Marks Portal</h3>
-        <div class="flex gap-2">
-            <button onclick="setMarksPortalMode('entry')" id="btn-mode-entry" class="bg-emerald-800 text-white text-xs px-4 py-2 rounded-xl font-bold shadow">New Entry (খালি খাতা)</button>
-            <button onclick="setMarksPortalMode('edit')" id="btn-mode-edit" class="bg-gray-200 text-gray-700 text-xs px-4 py-2 rounded-xl font-bold">Edit Portal (কমপ্লিট লিস্ট)</button>
-            <button onclick="addSubjectColumn()" class="bg-amber-600 text-white text-xs px-3 py-2 rounded-xl font-bold shadow"><i class="fa-solid fa-plus"></i> Subject</button>
-        </div>
-    </div>
+            <!-- SECTION 2: MARKS ENTRY (ENTRY vs EDIT PORTAL) -->
+            <div id="section-marks" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-gray-200 space-y-5">
+                <div class="flex flex-wrap justify-between items-center border-b pb-3 gap-2">
+                    <h3 class="text-lg font-bold text-emerald-950"><i class="fa-solid fa-file-excel text-green-600 mr-2"></i>Results & Marks Portal</h3>
+                    <div class="flex gap-2">
+                        <button onclick="setMarksPortalMode('entry')" id="btn-mode-entry" class="bg-emerald-800 text-white text-xs px-4 py-2 rounded-xl font-bold shadow">New Entry (খালি খাতা)</button>
+                        <button onclick="setMarksPortalMode('edit')" id="btn-mode-edit" class="bg-gray-200 text-gray-700 text-xs px-4 py-2 rounded-xl font-bold">Edit Portal (কমপ্লিট লিস্ট)</button>
+                        <button onclick="addSmartSubjectColumn()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs px-3 py-2 rounded-xl font-bold shadow"><i class="fa-solid fa-plus"></i> Subject</button>
+                    </div>
+                </div>
 
-    <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs items-end">
-        <div>
-            <label class="block font-bold text-amber-900 mb-1">১. Academic Session *</label>
-            <select id="admin-global-session" class="w-full p-2.5 border rounded-xl font-bold bg-white">
-                <option value="">-- সেশন --</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
-            </select>
-        </div>
-        <div>
-            <label class="block font-bold text-amber-900 mb-1">২. Examination Term *</label>
-            <select id="admin-global-exam" class="w-full p-2.5 border rounded-xl font-bold bg-white">
-                <option value="">-- সাময়িক --</option>
-                <option value="Monthly Examination">Monthly Examination</option>
-                <option value="1st Term Examination">1st Term Examination</option>
-                <option value="Half Yearly Examination">Half Yearly Examination</option>
-                <option value="2nd Term Examination">2nd Term Examination</option>
-                <option value="Annual Examination">Annual Examination</option>
-            </select>
-        </div>
-        <div>
-            <label class="block font-bold text-amber-900 mb-1">৩. Select Level *</label>
-            <select id="admin-global-class" class="w-full p-2.5 border rounded-xl font-bold bg-white">
-                <option value="">-- ক্লাস --</option>
-                <option value="LEVEL-1">LEVEL-1</option><option value="LEVEL-2">LEVEL-2</option><option value="LEVEL-3">LEVEL-3</option>
-                <option value="LEVEL-4">LEVEL-4</option><option value="LEVEL-5">LEVEL-5</option><option value="LEVEL-6">LEVEL-6</option>
-                <option value="LEVEL-7">LEVEL-7</option><option value="LEVEL-8">LEVEL-8</option><option value="LEVEL-9">LEVEL-9</option><option value="LEVEL-10">LEVEL-10</option>
-            </select>
-        </div>
-        <button onclick="loadMarksSheet()" class="bg-emerald-900 hover:bg-emerald-950 text-amber-300 py-2.5 px-4 rounded-xl font-bold shadow">Load Sheet</button>
-    </div>
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs items-end">
+                    <div>
+                        <label class="block font-bold text-amber-900 mb-1">১. Academic Session *</label>
+                        <select id="admin-global-session" class="w-full p-2.5 border rounded-xl font-bold bg-white">
+                            <option value="">-- সেশন --</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-amber-900 mb-1">২. Examination Term *</label>
+                        <select id="admin-global-exam" class="w-full p-2.5 border rounded-xl font-bold bg-white">
+                            <option value="">-- সাময়িক --</option>
+                            <option value="Monthly Examination">Monthly Examination</option>
+                            <option value="1st Term Examination">1st Term Examination</option>
+                            <option value="Half Yearly Examination">Half Yearly Examination</option>
+                            <option value="2nd Term Examination">2nd Term Examination</option>
+                            <option value="Annual Examination">Annual Examination</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-amber-900 mb-1">৩. Select Level *</label>
+                        <select id="admin-global-class" class="w-full p-2.5 border rounded-xl font-bold bg-white">
+                            <option value="">-- ক্লাস --</option>
+                            <option value="LEVEL-1">LEVEL-1</option><option value="LEVEL-2">LEVEL-2</option><option value="LEVEL-3">LEVEL-3</option>
+                            <option value="LEVEL-4">LEVEL-4</option><option value="LEVEL-5">LEVEL-5</option><option value="LEVEL-6">LEVEL-6</option>
+                            <option value="LEVEL-7">LEVEL-7</option><option value="LEVEL-8">LEVEL-8</option><option value="LEVEL-9">LEVEL-9</option><option value="LEVEL-10">LEVEL-10</option>
+                        </select>
+                    </div>
+                    <button onclick="loadMarksSheet()" class="bg-emerald-900 hover:bg-emerald-950 text-amber-300 py-2.5 px-4 rounded-xl font-bold shadow">Load Sheet</button>
+                </div>
 
-    <div class="overflow-x-auto border rounded-xl">
-        <table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr id="excel-header-row" class="bg-emerald-900 text-white"></tr></thead>
-            <tbody id="excel-table-body" class="bg-emerald-50/20">
-                <tr><td class="p-6 text-center font-bold text-gray-400">উপর থেকে সেশন, সাময়িক এবং ক্লাস সিলেক্ট করে "Load Sheet" বাটনে ক্লিক করুন।</td></tr>
-            </tbody>
-        </table>
-    </div>
-    <div id="marks-action-btns" class="hidden flex flex-wrap gap-3">
-        <button onclick="saveMarksSheet(false)" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow"><i class="fa-solid fa-floppy-disk mr-1"></i> Save Draft (খসড়া)</button>
-        <button onclick="saveMarksSheet(true)" id="btn-complete-marks" class="bg-emerald-800 hover:bg-emerald-900 text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow"><i class="fa-solid fa-check-double mr-1"></i> Complete & Move to Edit Portal</button>
-    </div>
-</div>
+                <div class="overflow-x-auto border rounded-xl">
+                    <table class="w-full text-left border-collapse text-[11px]">
+                        <thead><tr id="excel-header-row" class="bg-emerald-900 text-white"></tr></thead>
+                        <tbody id="excel-table-body" class="bg-emerald-50/20">
+                            <tr><td class="p-6 text-center font-bold text-gray-400">উপর থেকে সেশন, সাময়িক এবং ক্লাস সিলেক্ট করে "Load Sheet" বাটনে ক্লিক করুন।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="marks-action-btns" class="hidden flex flex-wrap gap-3">
+                    <button onclick="saveMarksSheet(false)" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow"><i class="fa-solid fa-floppy-disk mr-1"></i> Save Draft (খসড়া)</button>
+                    <button onclick="saveMarksSheet(true)" id="btn-complete-marks" class="bg-emerald-800 hover:bg-emerald-900 text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow"><i class="fa-solid fa-check-double mr-1"></i> Complete & Move to Edit Portal</button>
+                </div>
+            </div>
+
             <!-- SECTION 3: ATTENDANCE -->
             <div id="section-attendance" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-gray-200 space-y-5">
                 <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-5">
@@ -285,7 +286,7 @@
                 <button onclick="saveFees()" class="bg-emerald-800 text-white px-6 py-3 rounded-xl font-bold text-sm shadow w-full md:w-auto hover:bg-emerald-900 transition"><i class="fa-solid fa-floppy-disk mr-1"></i> Save Payment Records</button>
             </div>
 
-            <!-- SECTION 5: ACCOUNTS & FINANCE (NEW FEATURE) -->
+            <!-- SECTION 5: ACCOUNTS & FINANCE -->
             <div id="section-finance" class="hidden space-y-6">
                 <div class="bg-emerald-950 p-6 rounded-2xl shadow-xl border-2 border-amber-500 text-white">
                     <h3 class="text-xl font-black text-amber-400 border-b border-emerald-800 pb-3 mb-5"><i class="fa-solid fa-chart-line mr-2"></i>Accounts & Finance Dashboard</h3>
@@ -295,7 +296,6 @@
                         <button onclick="renderFinanceDashboard()" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-3 px-8 rounded-xl shadow transition whitespace-nowrap">Load Monthly Report</button>
                     </div>
 
-                    <!-- Summary Cards -->
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
                         <div class="bg-emerald-900 p-4 rounded-xl border border-emerald-700 shadow-inner">
                             <p class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider mb-1">Total Fees Collected</p>
@@ -316,7 +316,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 text-emerald-950">
-                        <!-- Add Extra Income -->
                         <div class="bg-white p-5 rounded-xl shadow-md border-t-4 border-green-500">
                             <h4 class="font-bold text-sm mb-3 text-green-700"><i class="fa-solid fa-arrow-turn-down mr-1"></i> Add Extra Income</h4>
                             <form onsubmit="addTransaction(event, 'INCOME')" class="space-y-3 text-xs font-bold">
@@ -326,7 +325,6 @@
                                 <button type="submit" class="bg-green-600 hover:bg-green-700 text-white py-2.5 w-full rounded-lg shadow">Save Income</button>
                             </form>
                         </div>
-                        <!-- Add Expense -->
                         <div class="bg-white p-5 rounded-xl shadow-md border-t-4 border-red-500">
                             <h4 class="font-bold text-sm mb-3 text-red-700"><i class="fa-solid fa-arrow-turn-up mr-1"></i> Add Expense</h4>
                             <form onsubmit="addTransaction(event, 'EXPENSE')" class="space-y-3 text-xs font-bold">
@@ -338,7 +336,6 @@
                         </div>
                     </div>
 
-                    <!-- Transaction History -->
                     <div class="bg-white rounded-xl overflow-hidden shadow">
                         <div class="bg-emerald-800 text-white px-4 py-2 font-bold text-sm">Monthly Transaction History (Manual Entries)</div>
                         <div class="overflow-x-auto">
@@ -514,14 +511,11 @@
         let registeredStudents = JSON.parse(localStorage.getItem('annur_final_db_2026')) || [];
         let excelStudents = JSON.parse(localStorage.getItem('annur_final_results_2026')) || [];
         let studentFees = JSON.parse(localStorage.getItem('annur_final_fees_2026')) || {}; 
-        let transactions = []; // NEW: For Accounts & Finance
+        let transactions = [];
         let notices = [];
 
-        let subjectConfig = [
-            { name: 'Holy Quran & Tajweed', full: 100, type: 'Main' }, { name: 'English Language', full: 100, type: 'Main' },
-            { name: 'Mathematics', full: 100, type: 'Main' }, { name: 'Bangla Literature', full: 100, type: 'Main' },
-            { name: 'General Science & ICT', full: 50, type: 'Optional' }
-        ];
+        let marksPortalMode = 'entry'; // 'entry' বা 'edit'
+        let currentExamResultsMap = {};
 
         function switchTab(tabId) {
             ['students','marks','attendance','fees','finance','website'].forEach(t => {
@@ -566,7 +560,6 @@
             });
             db.ref('settings/classSubjects').on('value', snap => {
                 if (snap.exists()) { classSubjectConfig = snap.val(); }
-                loadClassSubjectsAndRender();
             });
             
             // FEES SYNC
@@ -592,6 +585,8 @@
                 }
                 renderStudentDBTable(); renderFeeTable();
             });
+
+            // Legacy results listener (used to auto-load old 2nd Term / previous results into Edit Portal)
             db.ref('results').on('value', snap => {
                 if (snap.exists()) {
                     const rawData = snap.val(); const uniqueMap = new Map();
@@ -603,8 +598,8 @@
                     excelStudents = Array.from(uniqueMap.values());
                     safeCacheResultsLocally();
                 }
-                renderExcelTable();
             });
+
             db.ref('notices').on('value', snap => {
                 notices = snap.exists() ? Object.values(snap.val()) : [];
                 renderAdminNotices();
@@ -637,10 +632,10 @@
             const adminPass = localStorage.getItem('annur_admin_pass') || '1234';
             if (pass === adminPass) {
                 if (confirm('Are you absolutely sure you want to delete all students, fees, and results?')) {
-                    db.ref('students').remove(); db.ref('results').remove(); db.ref('fees').remove(); db.ref('transactions').remove();
-                    registeredStudents = []; excelStudents = []; studentFees = {}; transactions = [];
+                    db.ref('students').remove(); db.ref('results').remove(); db.ref('results_v2').remove(); db.ref('fees').remove(); db.ref('transactions').remove();
+                    registeredStudents = []; excelStudents = []; studentFees = {}; transactions = []; currentExamResultsMap = {};
                     localStorage.removeItem('annur_final_db_2026'); localStorage.removeItem('annur_final_results_2026');
-                    renderStudentDBTable(); renderExcelTable(); renderFeeTable(); renderFinanceDashboard();
+                    renderStudentDBTable(); renderFeeTable(); renderFinanceDashboard();
                     document.getElementById('admin-idcard-live-box').classList.add('hidden');
                     alert('All data wiped successfully!');
                 }
@@ -707,7 +702,7 @@
             const newStudent = { id, name, father, class: stdClass, phone, gender, accommodation, status, photo: photoBase64 };
             registeredStudents.unshift(newStudent);
             safeCacheStudentsLocally();
-            renderStudentDBTable(); syncRegisteredStudentsToResults(false);
+            renderStudentDBTable();
 
             const resetRegisterButton = () => {
                 document.getElementById('reg-name').value = ''; document.getElementById('reg-father').value = '';
@@ -816,13 +811,6 @@
             registeredStudents[realIdx] = updatedData;
             safeCacheStudentsLocally();
             renderStudentDBTable(); db.ref('students/' + updatedData.id).set(updatedData);
-            
-            const resIdx = excelStudents.findIndex(ex => ex.id === updatedData.id);
-            if(resIdx !== -1) {
-                excelStudents[resIdx].name = updatedData.name;
-                safeCacheResultsLocally();
-                db.ref('results/' + updatedData.id).set(excelStudents[resIdx]);
-            }
             closeStudentEditModal(); alert('Cadet updated successfully!');
         }
         
@@ -831,7 +819,7 @@
                 registeredStudents = registeredStudents.filter(s => s.id !== studentId);
                 excelStudents = excelStudents.filter(s => s.id !== studentId); 
                 safeCacheStudentsLocally(); safeCacheResultsLocally();
-                renderStudentDBTable(); renderExcelTable(); 
+                renderStudentDBTable();
                 db.ref('students/' + studentId).remove(); db.ref('results/' + studentId).remove();
             }
         }
@@ -932,14 +920,13 @@
         }
 
         // ==========================================
-        // ACCOUNTS & FINANCE DASHBOARD (NEW)
+        // ACCOUNTS & FINANCE DASHBOARD
         // ==========================================
         function renderFinanceDashboard() {
             const monthInput = document.getElementById('finance-month').value.trim().toUpperCase();
             if(!monthInput) return;
             const searchPrefix = monthInput.replace(/\s+/g, '_');
 
-            // 1. Calculate Total Fees Collected from Student Fees
             let totalFeesCollected = 0;
             Object.keys(studentFees).forEach(key => {
                 if(key.startsWith(searchPrefix)) {
@@ -949,7 +936,6 @@
                 }
             });
 
-            // 2. Calculate Manual Transactions
             let manualIncome = 0;
             let totalExpense = 0;
             const monthTrans = transactions.filter(t => t.month === monthInput);
@@ -999,7 +985,6 @@
                 db.ref('transactions/' + id).remove();
             }
         }
-
 
         // ==========================================
         // ID CARD GENERATION
@@ -1078,7 +1063,7 @@
         }
 
         // ==========================================
-        // MARKS ENTRY & DB CALCULATION
+        // SMART MARKS PORTAL (ENTRY vs EDIT + LEGACY MIGRATION)
         // ==========================================
         function getGradePoint(percentage) {
             if (percentage >= 80) return { point: 5.00, isFail: false };
@@ -1117,70 +1102,6 @@
             return { total, gpa: gpa.toFixed(2), grade: getLetterGrade(gpa) };
         }
 
-        function loadClassSubjectsAndRender() {
-            const currentSelectedClass = document.getElementById('admin-global-class').value;
-            if (classSubjectConfig[currentSelectedClass]) { currentClassSubjects = classSubjectConfig[currentSelectedClass]; } 
-            else { currentClassSubjects = []; }
-            renderExcelTable();
-        }
-
-        function syncRegisteredStudentsToResults(showAlert = true) {
-            registeredStudents.forEach(reg => {
-                const existing = excelStudents.find(s => s.id === reg.id);
-                if (!existing) {
-                    const emptyMarks = new Array(currentClassSubjects.length).fill('');
-                    excelStudents.push({ id: reg.id, name: reg.name, class: reg.class, session: '2026', exam: 'Annual Examination', marks: emptyMarks });
-                } else { existing.name = reg.name; existing.class = reg.class; }
-            });
-            renderExcelTable();
-            if(showAlert) alert('Synced Cadets to Results Board!');
-        }
-
-        function renderExcelTable() {
-            const currentSelectedClass = document.getElementById('admin-global-class').value;
-            const headerRow = document.getElementById('excel-header-row');
-            const tbody = document.getElementById('excel-table-body');
-            
-            if(!headerRow || !tbody) return;
-            const currentClassStudents = excelStudents.filter(s => s.class === currentSelectedClass);
-
-            currentClassStudents.sort((a, b) => {
-                const numA = parseInt(a.id.replace(/\D/g, '')) || 0;
-                const numB = parseInt(b.id.replace(/\D/g, '')) || 0;
-                return numA - numB;
-            });
-
-            let headerHTML = `<th class="p-1 border w-16 text-center">ID</th><th class="p-1 border w-32">Name</th>`;
-            currentClassSubjects.forEach((subObj, sIdx) => {
-                headerHTML += `<th class="p-1 border bg-emerald-800 min-w-[80px] max-w-[100px] text-center">
-                    <div class="space-y-1">
-                        <div class="flex justify-between gap-1"><input type="text" value="${subObj.name}" class="sub-header-input bg-emerald-950 text-amber-300 font-bold p-0.5 rounded w-full border border-amber-400/50 text-center text-[10px]" data-idx="${sIdx}"><button onclick="removeSubjectColumn(${sIdx})" class="text-red-400 hover:text-red-200 font-bold px-0.5 text-xs">×</button></div>
-                        <div class="flex gap-1">
-                            <select onchange="updateSubjectFullMark(${sIdx}, this.value)" class="bg-emerald-950 text-white font-bold p-0.5 rounded text-[9px] w-1/2 cursor-pointer border border-emerald-700"><option value="100" ${subObj.full == 100 ? 'selected' : ''}>100 M</option><option value="50" ${subObj.full == 50 ? 'selected' : ''}>50 M</option></select>
-                            <select onchange="updateSubjectType(${sIdx}, this.value)" class="bg-emerald-950 text-emerald-200 font-bold p-0.5 rounded text-[9px] w-1/2 cursor-pointer border border-emerald-700"><option value="Main" ${subObj.type === 'Main' ? 'selected' : ''}>Main</option><option value="Optional" ${subObj.type === 'Optional' ? 'selected' : ''}>Opt.</option></select>
-                        </div>
-                    </div></th>`;
-            });
-            headerHTML += `<th class="p-1 border bg-amber-600 text-emerald-950 font-extrabold w-12 text-center">Total</th><th class="p-1 border bg-amber-600 text-emerald-950 font-extrabold w-12 text-center">GPA</th><th class="p-1 border text-center w-8 bg-red-800">Del</th>`;
-            headerRow.innerHTML = headerHTML; tbody.innerHTML = '';
-
-            if (currentClassStudents.length === 0) { tbody.innerHTML = `<tr><td colspan="${2 + currentClassSubjects.length + 3}" class="p-4 text-center font-bold text-gray-500">No students. Sync first.</td></tr>`; return; }
-
-            currentClassStudents.forEach((s, rowIdx) => {
-                const realIndex = excelStudents.indexOf(s);
-                const stats = calculateStudentResultStats(s.marks || []);
-                let rowHTML = `<tr class="border-b border-emerald-200 hover:bg-emerald-100 spreadsheet-row"><td class="p-0 border"><input type="text" value="${s.id}" readonly class="ex-id w-full p-1.5 font-bold text-center bg-transparent uppercase text-emerald-950 text-[10px]"></td><td class="p-0 border"><input type="text" value="${s.name}" readonly class="ex-name w-full p-1.5 font-semibold bg-transparent uppercase text-[10px]"></td><input type="hidden" value="${s.session || '2026'}" class="ex-session">`;
-                
-                currentClassSubjects.forEach((_, sIdx) => {
-                    const markVal = (s.marks && s.marks[sIdx] !== undefined) ? s.marks[sIdx] : '';
-                    rowHTML += `<td class="p-0 border"><input type="text" value="${markVal}" onkeydown="handleEnterNavigation(event, ${sIdx}, ${rowIdx})" class="ex-mark sub-mark-${sIdx} row-idx-${rowIdx} w-full p-1 border-0 text-center font-bold text-emerald-900 bg-transparent text-[11px] focus:bg-amber-100 focus:outline-none" tabindex="${sIdx + 1}"></td>`;
-                });
-                
-                rowHTML += `<td class="p-1 border text-center font-extrabold text-amber-700 bg-amber-50 text-[10px]">${stats.total}</td><td class="p-1 border text-center font-extrabold text-emerald-900 bg-emerald-50 text-[10px]">${stats.gpa}</td><td class="p-0 border text-center"><button onclick="deleteExcelRow(${realIndex})" class="text-red-600 hover:text-red-800 font-bold p-1"><i class="fa-solid fa-trash"></i></button></td></tr>`;
-                tbody.innerHTML += rowHTML;
-            });
-        }
-
         function handleEnterNavigation(e, colIdx, rowIdx) {
             if (e.key === 'Enter' || e.key === 'ArrowDown') {
                 e.preventDefault();
@@ -1193,89 +1114,155 @@
             }
         }
 
-        function updateSubjectFullMark(sIdx, newFull) { 
-            const currentClass = document.getElementById('admin-global-class').value;
-            currentClassSubjects[sIdx].full = parseInt(newFull); 
-            classSubjectConfig[currentClass] = currentClassSubjects;
-            db.ref('settings/classSubjects').set(classSubjectConfig); db.ref('settings/subjects').set(currentClassSubjects);
-            renderExcelTable(); 
+        function getExamFolderKey() {
+            const s = document.getElementById('admin-global-session').value;
+            const e = document.getElementById('admin-global-exam').value;
+            const c = document.getElementById('admin-global-class').value;
+            if (!s || !e || !c) return null;
+            return `${s}_${e}_${c}`.replace(/[^a-zA-Z0-9_-]/g, '_');
         }
-        function updateSubjectType(sIdx, newType) { 
-            const currentClass = document.getElementById('admin-global-class').value;
-            currentClassSubjects[sIdx].type = newType; 
-            classSubjectConfig[currentClass] = currentClassSubjects;
-            db.ref('settings/classSubjects').set(classSubjectConfig); db.ref('settings/subjects').set(currentClassSubjects);
-            renderExcelTable(); 
+
+        function setMarksPortalMode(mode) {
+            marksPortalMode = mode;
+            document.getElementById('btn-mode-entry').className = mode === 'entry' ? "bg-emerald-800 text-white text-xs px-4 py-2 rounded-xl font-bold shadow" : "bg-gray-200 text-gray-700 text-xs px-4 py-2 rounded-xl font-bold";
+            document.getElementById('btn-mode-edit').className = mode === 'edit' ? "bg-emerald-800 text-white text-xs px-4 py-2 rounded-xl font-bold shadow" : "bg-gray-200 text-gray-700 text-xs px-4 py-2 rounded-xl font-bold";
+            document.getElementById('btn-complete-marks').classList.toggle('hidden', mode === 'edit');
+            if (getExamFolderKey()) loadMarksSheet();
         }
-        function addSubjectColumn() {
-            const currentClass = document.getElementById('admin-global-class').value;
-            saveExcelData(false); 
+
+        function loadMarksSheet() {
+            const key = getExamFolderKey();
+            if (!key) return alert('সেশন, সাময়িক এবং ক্লাস—তিনটাই সিলেক্ট করুন!');
+            const session = document.getElementById('admin-global-session').value;
+            const exam = document.getElementById('admin-global-exam').value;
+            const cls = document.getElementById('admin-global-class').value;
+            currentClassSubjects = classSubjectConfig[cls] ? [...classSubjectConfig[cls]] : [{ name: 'Subject 1', full: 100, type: 'Main' }];
+
+            db.ref('results_v2/' + key).once('value', snap => {
+                currentExamResultsMap = snap.exists() ? snap.val() : {};
+                // পুরনো results ফোল্ডারের ডাটা (যেমন 2nd Term) অটোমেটিক Edit Portal-এ নিয়ে আসা
+                excelStudents.forEach(old => {
+                    if (old.class === cls && old.exam === exam && (old.session === session || !old.session) && !currentExamResultsMap[old.id]) {
+                        const hasAnyMark = (old.marks || []).some(m => String(m).trim() !== '');
+                        if (hasAnyMark) {
+                            currentExamResultsMap[old.id] = { ...old, completed: true };
+                        }
+                    }
+                });
+                renderSmartMarksTable();
+            });
+        }
+
+        function addSmartSubjectColumn() {
+            const cls = document.getElementById('admin-global-class').value;
+            if (!cls) return alert('আগে ক্লাস সিলেক্ট করে Load Sheet চাপুন!');
             currentClassSubjects.push({ name: `Subject ${currentClassSubjects.length + 1}`, full: 100, type: 'Main' });
-            excelStudents.forEach(s => { if(s.class === currentClass) { if(!s.marks) s.marks = []; s.marks.push(''); } });
-            classSubjectConfig[currentClass] = currentClassSubjects;
-            db.ref('settings/classSubjects').set(classSubjectConfig); db.ref('settings/subjects').set(currentClassSubjects);
-            const updates = {}; excelStudents.forEach(item => { if(item && item.id) updates[item.id] = item; });
-            db.ref('results').set(updates); renderExcelTable();
-        }
-        function removeSubjectColumn(subIdx) {
-            const currentClass = document.getElementById('admin-global-class').value;
-            if(currentClassSubjects.length <= 1) { alert('Minimum 1 subject required!'); return; }
-            if(confirm(`Delete "${currentClassSubjects[subIdx].name}" from ${currentClass}?`)) {
-                saveExcelData(false); currentClassSubjects.splice(subIdx, 1);
-                excelStudents.forEach(s => { if(s.class === currentClass && s.marks) s.marks.splice(subIdx, 1); });
-                classSubjectConfig[currentClass] = currentClassSubjects;
-                db.ref('settings/classSubjects').set(classSubjectConfig); db.ref('settings/subjects').set(currentClassSubjects);
-                const updates = {}; excelStudents.forEach(item => { if(item && item.id) updates[item.id] = item; });
-                db.ref('results').set(updates); renderExcelTable();
-            }
-        }
-
-        function deleteExcelRow(realIdx) {
-            if (confirm('Delete this result row? (Remember to delete from "Students" tab too, or they will sync back!)')) {
-                excelStudents.splice(realIdx, 1);
-                safeCacheResultsLocally(); 
-                const updates = {}; excelStudents.forEach(item => { if(item && item.id) updates[item.id] = item; });
-                db.ref('results').set(updates).then(() => { renderExcelTable(); });
-            }
-        }
-
-        function saveExcelData(showAlert = true) {
-            const currentSelectedClass = document.getElementById('admin-global-class').value;
-            const selectedExam = document.getElementById('admin-global-exam').value;
-            const headerInputs = document.querySelectorAll('.sub-header-input');
-            
-            headerInputs.forEach((input, i) => { if(currentClassSubjects[i]) currentClassSubjects[i].name = input.value.trim() || 'Subject'; });
-            classSubjectConfig[currentSelectedClass] = currentClassSubjects;
+            classSubjectConfig[cls] = currentClassSubjects;
             db.ref('settings/classSubjects').set(classSubjectConfig);
-            db.ref('settings/subjects').set(currentClassSubjects);
+            renderSmartMarksTable();
+        }
 
-            const otherClassStudents = excelStudents.filter(s => s.class !== currentSelectedClass);
-            const rows = document.querySelectorAll('#excel-table-body tr.spreadsheet-row');
-            const updatedCurrentClassStudents = [];
+        function removeSmartSubjectColumn(subIdx) {
+            const cls = document.getElementById('admin-global-class').value;
+            if (currentClassSubjects.length <= 1) return alert('কমপক্ষে ১টি বিষয় থাকতে হবে!');
+            if (confirm(`"${currentClassSubjects[subIdx].name}" বিষয়টি মুছে ফেলবেন?`)) {
+                currentClassSubjects.splice(subIdx, 1);
+                classSubjectConfig[cls] = currentClassSubjects;
+                db.ref('settings/classSubjects').set(classSubjectConfig);
+                renderSmartMarksTable();
+            }
+        }
 
-            rows.forEach(row => {
-                const idInput = row.querySelector('.ex-id'); if(!idInput) return;
-                const id = idInput.value.trim().toUpperCase();
-                const name = row.querySelector('.ex-name').value.trim().toUpperCase();
-                const sessionInput = row.querySelector('.ex-session');
-                const session = sessionInput ? sessionInput.value.trim() : '2026';
-                if(id !== '') {
-                    const marks = [];
-                    currentClassSubjects.forEach((_, sIdx) => {
-                        const markInput = row.querySelector(`.sub-mark-${sIdx}`);
-                        marks.push(markInput ? markInput.value.trim() : '');
-                    });
-                    updatedCurrentClassStudents.push({ id, name, class: currentSelectedClass, session, exam: selectedExam, marks });
-                }
+        function updateSmartSubjectFullMark(sIdx, newFull) {
+            const cls = document.getElementById('admin-global-class').value;
+            currentClassSubjects[sIdx].full = parseInt(newFull);
+            classSubjectConfig[cls] = currentClassSubjects;
+            db.ref('settings/classSubjects').set(classSubjectConfig);
+            renderSmartMarksTable();
+        }
+
+        function updateSmartSubjectType(sIdx, newType) {
+            const cls = document.getElementById('admin-global-class').value;
+            currentClassSubjects[sIdx].type = newType;
+            classSubjectConfig[cls] = currentClassSubjects;
+            db.ref('settings/classSubjects').set(classSubjectConfig);
+            renderSmartMarksTable();
+        }
+
+        function renderSmartMarksTable() {
+            const cls = document.getElementById('admin-global-class').value;
+            const headerRow = document.getElementById('excel-header-row');
+            const tbody = document.getElementById('excel-table-body');
+            document.getElementById('marks-action-btns').classList.remove('hidden');
+
+            let h = `<th class="p-1.5 border w-16 text-center">ID</th><th class="p-1.5 border w-32">Name</th>`;
+            currentClassSubjects.forEach((sub, i) => {
+                h += `<th class="p-1 border bg-emerald-800 text-center min-w-[90px]">
+                    <div class="space-y-1">
+                        <div class="flex justify-between gap-1">
+                            <input type="text" value="${sub.name}" class="sub-header-input bg-emerald-950 text-amber-300 font-bold p-0.5 rounded w-full text-center text-[10px]">
+                            <button onclick="removeSmartSubjectColumn(${i})" class="text-red-400 hover:text-red-200 font-bold px-0.5 text-xs">×</button>
+                        </div>
+                        <div class="flex gap-1">
+                            <select onchange="updateSmartSubjectFullMark(${i}, this.value)" class="bg-emerald-950 text-white font-bold p-0.5 rounded text-[9px] w-1/2 cursor-pointer border border-emerald-700"><option value="100" ${sub.full == 100 ? 'selected' : ''}>100 M</option><option value="50" ${sub.full == 50 ? 'selected' : ''}>50 M</option></select>
+                            <select onchange="updateSmartSubjectType(${i}, this.value)" class="bg-emerald-950 text-emerald-200 font-bold p-0.5 rounded text-[9px] w-1/2 cursor-pointer border border-emerald-700"><option value="Main" ${sub.type === 'Main' ? 'selected' : ''}>Main</option><option value="Optional" ${sub.type === 'Optional' ? 'selected' : ''}>Opt.</option></select>
+                        </div>
+                    </div>
+                </th>`;
+            });
+            headerRow.innerHTML = h + `<th class="p-1.5 border bg-amber-600 text-emerald-950 text-center w-14">Total</th><th class="p-1.5 border bg-amber-600 text-emerald-950 text-center w-12">GPA</th>`;
+
+            const classStudents = registeredStudents.filter(s => s.class === cls).sort((a, b) => {
+                const numA = parseInt(a.id.replace(/\D/g, '')) || 0;
+                const numB = parseInt(b.id.replace(/\D/g, '')) || 0;
+                return numA - numB;
             });
 
-            excelStudents = [...otherClassStudents, ...updatedCurrentClassStudents];
-            safeCacheResultsLocally();
-            
-            const updates = {}; excelStudents.forEach(item => { if(item && item.id) updates[item.id] = item; });
-            db.ref('results').set(updates).then(() => {
-                renderExcelTable();
-                if(showAlert) alert(`${currentSelectedClass} Results saved successfully! Ghost data cleaned.`);
+            const listToShow = classStudents.filter(s => {
+                const rec = currentExamResultsMap[s.id];
+                const isDone = rec && rec.completed === true;
+                return marksPortalMode === 'entry' ? !isDone : isDone;
+            });
+
+            if (listToShow.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${currentClassSubjects.length + 4}" class="p-5 text-center font-bold text-gray-500">${marksPortalMode === 'entry' ? 'সব স্টুডেন্টের মার্কস Complete করা হয়ে গেছে (Edit Portal-এ দেখুন)।' : 'এই পরীক্ষায় এখনো কোনো রেজাল্ট Complete করা হয়নি।'}</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = listToShow.map((s, rIdx) => {
+                const rec = currentExamResultsMap[s.id] || { marks: [] };
+                const stats = calculateStudentResultStats(rec.marks || []);
+                let cols = currentClassSubjects.map((_, cIdx) => {
+                    const val = (rec.marks && rec.marks[cIdx] !== undefined) ? rec.marks[cIdx] : '';
+                    return `<td class="p-0 border"><input type="text" value="${val}" onkeydown="handleEnterNavigation(event,${cIdx},${rIdx})" class="sub-mark-${cIdx} row-idx-${rIdx} w-full p-1 text-center font-bold bg-transparent focus:bg-amber-100 outline-none"></td>`;
+                }).join('');
+                return `<tr class="border-b spreadsheet-row" data-id="${s.id}" data-name="${s.name}"><td class="p-1.5 border text-center font-bold">${s.id}</td><td class="p-1.5 border font-bold">${s.name}</td>${cols}<td class="p-1 border text-center font-bold text-amber-700 bg-amber-50">${stats.total}</td><td class="p-1 border text-center font-bold text-emerald-900 bg-emerald-50">${stats.gpa}</td></tr>`;
+            }).join('');
+        }
+
+        function saveMarksSheet(markAsComplete) {
+            const key = getExamFolderKey();
+            if (!key) return;
+            const cls = document.getElementById('admin-global-class').value;
+            const session = document.getElementById('admin-global-session').value;
+            const exam = document.getElementById('admin-global-exam').value;
+
+            document.querySelectorAll('.sub-header-input').forEach((inp, i) => { if (currentClassSubjects[i]) currentClassSubjects[i].name = inp.value.trim() || 'Subject'; });
+            classSubjectConfig[cls] = currentClassSubjects;
+            db.ref('settings/classSubjects').set(classSubjectConfig);
+
+            const updates = {};
+            document.querySelectorAll('#excel-table-body tr.spreadsheet-row').forEach(row => {
+                const id = row.dataset.id, name = row.dataset.name;
+                const marks = currentClassSubjects.map((_, i) => row.querySelector(`.sub-mark-${i}`)?.value.trim() || '');
+                const hasAnyMark = marks.some(m => m !== '');
+                const prevDone = currentExamResultsMap[id]?.completed === true;
+                updates[id] = { id, name, class: cls, session, exam, marks, completed: markAsComplete ? (hasAnyMark || prevDone) : prevDone };
+            });
+
+            db.ref('results_v2/' + key).update(updates).then(() => {
+                alert(markAsComplete ? 'Complete হয়েছে! এখন এগুলো Edit Portal-এ দেখা যাবে।' : 'খসড়া (Draft) সেভ হয়েছে!');
+                loadMarksSheet();
             });
         }
 
@@ -1303,97 +1290,6 @@
         window.onload = function() {
             // Wait for login
         };
-        let marksPortalMode = 'entry'; // 'entry' বা 'edit'
-let currentExamResultsMap = {};
-
-function getExamFolderKey() {
-    const s = document.getElementById('admin-global-session').value;
-    const e = document.getElementById('admin-global-exam').value;
-    const c = document.getElementById('admin-global-class').value;
-    if (!s || !e || !c) return null;
-    return `${s}_${e}_${c}`.replace(/[^a-zA-Z0-9_-]/g, '_');
-}
-
-function setMarksPortalMode(mode) {
-    marksPortalMode = mode;
-    document.getElementById('btn-mode-entry').className = mode === 'entry' ? "bg-emerald-800 text-white text-xs px-4 py-2 rounded-xl font-bold shadow" : "bg-gray-200 text-gray-700 text-xs px-4 py-2 rounded-xl font-bold";
-    document.getElementById('btn-mode-edit').className = mode === 'edit' ? "bg-emerald-800 text-white text-xs px-4 py-2 rounded-xl font-bold shadow" : "bg-gray-200 text-gray-700 text-xs px-4 py-2 rounded-xl font-bold";
-    document.getElementById('btn-complete-marks').classList.toggle('hidden', mode === 'edit');
-    if (getExamFolderKey()) loadMarksSheet();
-}
-
-function loadMarksSheet() {
-    const key = getExamFolderKey();
-    if (!key) return alert('সেশন, সাময়িক এবং ক্লাস—তিনটাই সিলেক্ট করুন!');
-    const cls = document.getElementById('admin-global-class').value;
-    currentClassSubjects = classSubjectConfig[cls] || [{ name: 'Subject 1', full: 100, type: 'Main' }];
-
-    db.ref('results_v2/' + key).once('value', snap => {
-        currentExamResultsMap = snap.exists() ? snap.val() : {};
-        renderSmartMarksTable();
-    });
-}
-
-function renderSmartMarksTable() {
-    const cls = document.getElementById('admin-global-class').value;
-    const headerRow = document.getElementById('excel-header-row');
-    const tbody = document.getElementById('excel-table-body');
-    document.getElementById('marks-action-btns').classList.remove('hidden');
-
-    let h = `<th class="p-1.5 border w-16 text-center">ID</th><th class="p-1.5 border w-32">Name</th>`;
-    currentClassSubjects.forEach((sub, i) => {
-        h += `<th class="p-1 border bg-emerald-800 text-center min-w-[85px]"><input type="text" value="${sub.name}" class="sub-header-input bg-emerald-950 text-amber-300 font-bold p-0.5 rounded w-full text-center text-[10px]"></th>`;
-    });
-    headerRow.innerHTML = h + `<th class="p-1.5 border bg-amber-600 text-emerald-950 text-center w-14">Total</th><th class="p-1.5 border bg-amber-600 text-emerald-950 text-center w-12">GPA</th>`;
-
-    const classStudents = registeredStudents.filter(s => s.class === cls);
-    const listToShow = classStudents.filter(s => {
-        const rec = currentExamResultsMap[s.id];
-        const isDone = rec && rec.completed === true;
-        return marksPortalMode === 'entry' ? !isDone : isDone;
-    });
-
-    if (listToShow.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${currentClassSubjects.length + 4}" class="p-5 text-center font-bold text-gray-500">${marksPortalMode === 'entry' ? 'সব স্টুডেন্টের মার্কস Complete করা হয়ে গেছে (Edit Portal-এ দেখুন)।' : 'এই পরীক্ষায় এখনো কোনো রেজাল্ট Complete করা হয়নি।'}</td></tr>`;
-        return;
-    }
-
-    tbody.innerHTML = listToShow.map((s, rIdx) => {
-        const rec = currentExamResultsMap[s.id] || { marks: [] };
-        const stats = calculateStudentResultStats(rec.marks || []);
-        let cols = currentClassSubjects.map((_, cIdx) => {
-            const val = (rec.marks && rec.marks[cIdx] !== undefined) ? rec.marks[cIdx] : '';
-            return `<td class="p-0 border"><input type="text" value="${val}" onkeydown="handleEnterNavigation(event,${cIdx},${rIdx})" class="sub-mark-${cIdx} row-idx-${rIdx} w-full p-1 text-center font-bold bg-transparent focus:bg-amber-100 outline-none"></td>`;
-        }).join('');
-        return `<tr class="border-b spreadsheet-row" data-id="${s.id}" data-name="${s.name}"><td class="p-1.5 border text-center font-bold">${s.id}</td><td class="p-1.5 border font-bold">${s.name}</td>${cols}<td class="p-1 border text-center font-bold text-amber-700 bg-amber-50">${stats.total}</td><td class="p-1 border text-center font-bold text-emerald-900 bg-emerald-50">${stats.gpa}</td></tr>`;
-    }).join('');
-}
-
-function saveMarksSheet(markAsComplete) {
-    const key = getExamFolderKey();
-    if (!key) return;
-    const cls = document.getElementById('admin-global-class').value;
-    const session = document.getElementById('admin-global-session').value;
-    const exam = document.getElementById('admin-global-exam').value;
-
-    document.querySelectorAll('.sub-header-input').forEach((inp, i) => { if (currentClassSubjects[i]) currentClassSubjects[i].name = inp.value.trim() || 'Subject'; });
-    classSubjectConfig[cls] = currentClassSubjects;
-    db.ref('settings/classSubjects').set(classSubjectConfig);
-
-    const updates = {};
-    document.querySelectorAll('#excel-table-body tr.spreadsheet-row').forEach(row => {
-        const id = row.dataset.id, name = row.dataset.name;
-        const marks = currentClassSubjects.map((_, i) => row.querySelector(`.sub-mark-${i}`)?.value.trim() || '');
-        const hasAnyMark = marks.some(m => m !== '');
-        const prevDone = currentExamResultsMap[id]?.completed === true;
-        updates[id] = { id, name, class: cls, session, exam, marks, completed: markAsComplete ? (hasAnyMark || prevDone) : prevDone };
-    });
-
-    db.ref('results_v2/' + key).update(updates).then(() => {
-        alert(markAsComplete ? 'Complete হয়েছে! এখন এগুলো Edit Portal-এ দেখা যাবে।' : 'খসড়া (Draft) সেভ হয়েছে!');
-        loadMarksSheet();
-    });
-}
     </script>
 </body>
 </html>
